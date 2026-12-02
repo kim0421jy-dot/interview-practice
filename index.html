@@ -1,0 +1,3475 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>구술 · 기술면접 연습</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <style>
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+      background-color: #0b0d11;
+      color: #e4e6eb;
+      -webkit-font-smoothing: antialiased;
+    }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+
+    /* Light Mode Overrides */
+    body.light-mode {
+      background-color: #f4f5f7;
+      color: #18181b;
+    }
+    body.light-mode header {
+      background-color: rgba(255, 255, 255, 0.92) !important;
+      border-color: #e4e4e7 !important;
+    }
+    body.light-mode .bg-\[\#12151b\],
+    body.light-mode .bg-zinc-900,
+    body.light-mode .bg-zinc-900\/90 {
+      background-color: #ffffff !important;
+      border-color: #e4e4e7 !important;
+      color: #18181b !important;
+    }
+    body.light-mode .bg-zinc-800\/70 {
+      background-color: #f4f4f5 !important;
+      color: #18181b !important;
+    }
+    body.light-mode .bg-\[\#0b0d11\],
+    body.light-mode .bg-\[\#0b0d11\]\/60,
+    body.light-mode .bg-\[\#0b0d11\]\/70,
+    body.light-mode .bg-zinc-950 {
+      background-color: #f8fafc !important;
+      border-color: #d4d4d8 !important;
+      color: #18181b !important;
+    }
+    body.light-mode .text-zinc-100,
+    body.light-mode .text-zinc-200,
+    body.light-mode .text-zinc-300 {
+      color: #18181b !important;
+    }
+    body.light-mode .text-zinc-400,
+    body.light-mode .text-zinc-500 {
+      color: #52525b !important;
+    }
+    body.light-mode .border-zinc-800,
+    body.light-mode .border-zinc-800\/90,
+    body.light-mode .border-zinc-800\/80,
+    body.light-mode .border-zinc-800\/70,
+    body.light-mode .border-zinc-700\/80 {
+      border-color: #e4e4e7 !important;
+    }
+    body.light-mode .bg-zinc-100 {
+      background-color: #18181b !important;
+      color: #ffffff !important;
+    }
+    body.light-mode .bg-zinc-800 {
+      background-color: #18181b !important;
+      color: #ffffff !important;
+    }
+    body.light-mode .text-emerald-300,
+    body.light-mode .text-emerald-400 {
+      color: #047857 !important;
+    }
+    body.light-mode .text-rose-200,
+    body.light-mode .text-rose-300,
+    body.light-mode .text-rose-400 {
+      color: #be123c !important;
+    }
+    body.light-mode .text-sky-300,
+    body.light-mode .text-sky-400 {
+      color: #0369a1 !important;
+    }
+    body.light-mode .text-amber-200\/90,
+    body.light-mode .text-amber-300,
+    body.light-mode .text-amber-400 {
+      color: #b45309 !important;
+    }
+    body.light-mode .bg-emerald-900\/50,
+    body.light-mode .bg-emerald-950\/60,
+    body.light-mode .bg-emerald-950\/40 {
+      background-color: #ecfdf5 !important;
+      border-color: #a7f3d0 !important;
+    }
+    body.light-mode .bg-rose-900\/50,
+    body.light-mode .bg-rose-950\/60,
+    body.light-mode .bg-rose-950\/40 {
+      background-color: #fff1f2 !important;
+      border-color: #fecdd3 !important;
+    }
+    body.light-mode .bg-sky-950\/40 {
+      background-color: #f0f9ff !important;
+      border-color: #bae6fd !important;
+    }
+
+    /* A4 Print Styles for Report */
+    @media print {
+      body { background: #ffffff !important; color: #111827 !important; }
+      header, #setupView, #interviewView, #settingsModal, #historyModal, #studyGuideModal,
+      #copyMarkdownBtn, #restartBtn, #printReportBtn { display: none !important; }
+      #reportView { display: block !important; }
+      #reportView > div { border: none !important; background: #ffffff !important; padding: 0 !important; }
+      #reportView * { color: #111827 !important; border-color: #d1d5db !important; background: transparent !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-zinc-700 selection:text-white">
+
+  <!-- Header -->
+  <header class="border-b border-zinc-800/80 bg-[#0b0d11]/90 backdrop-blur sticky top-0 z-30">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+        <h1 class="text-sm sm:text-base font-semibold tracking-tight text-zinc-100">구술 · 기술면접 연습</h1>
+        <span id="headerSubtitle" class="hidden sm:inline-block text-xs text-zinc-500 pl-2 border-l border-zinc-800">자료 기반 질의응답 · 40초 제한</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <span id="apiKeyStatusBadge" class="text-[11px] px-2.5 py-1 rounded-md bg-zinc-900 text-zinc-400 border border-zinc-800">
+          키 미설정
+        </span>
+        <button id="themeToggleBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-xs font-medium text-zinc-300 border border-zinc-800 transition">
+          라이트
+        </button>
+        <button id="openHistoryBtn" class="px-3 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-xs font-medium text-zinc-300 border border-zinc-800 transition">
+          기록 · 오답노트
+        </button>
+        <button id="openSettingsBtn" class="px-3 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-xs font-medium text-zinc-300 border border-zinc-800 transition">
+          API 설정
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-8">
+
+    <!-- STEP 1: Setup View -->
+    <section id="setupView" class="space-y-6">
+      <!-- Saved Study Presets Bar -->
+      <div class="bg-[#12151b] border border-zinc-800/90 rounded-xl px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2 min-w-0">
+          <span class="text-xs font-medium text-zinc-400 shrink-0">저장된 세트</span>
+          <div id="savedPresetsList" class="flex flex-wrap items-center gap-1.5">
+            <span class="text-xs text-zinc-600">없음</span>
+          </div>
+        </div>
+        <button id="savePresetBtn" type="button" class="shrink-0 text-xs px-3 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-zinc-200 border border-zinc-800 transition">
+          현재 설정 저장
+        </button>
+      </div>
+
+      <!-- User Context Card -->
+      <div class="bg-[#12151b] border border-zinc-800/90 rounded-xl p-5 sm:p-6">
+        <div class="flex items-start justify-between gap-4 mb-3">
+          <div>
+            <h2 class="text-sm font-semibold text-zinc-100">응시자 배경 및 상황 <span class="text-xs font-normal text-zinc-500 ml-1">선택</span></h2>
+            <p class="text-xs text-zinc-400 mt-1">전공, 경력, 시험 성격 등을 편하게 적어두면 상황에 맞춰 질문 난이도와 어조를 맞춥니다.</p>
+          </div>
+          <button id="clearContextBtn" type="button" class="shrink-0 text-xs px-2.5 py-1 rounded-md text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800/70 transition">
+            지우기
+          </button>
+        </div>
+
+        <div class="flex flex-wrap gap-1.5 mb-3">
+          <button type="button" class="context-preset-btn text-xs px-2.5 py-1 rounded-md bg-zinc-900 hover:bg-zinc-800 text-zinc-300 border border-zinc-800 transition" data-preset="컴공 3학년인데 내일 운영체제 전공 구술시험 봐요. 핵심 개념 위주로 꼼꼼히 물어봐 주세요.">
+            컴공 전공 구술시험
+          </button>
+          <button type="button" class="context-preset-btn text-xs px-2.5 py-1 rounded-md bg-zinc-900 hover:bg-zinc-800 text-zinc-300 border border-zinc-800 transition" data-preset="비전공자 신입 백엔드 취준생이에요. 첫 기술면접이라 기초부터 실제 면접처럼 보고 싶어요.">
+            비전공자 신입 면접
+          </button>
+          <button type="button" class="context-preset-btn text-xs px-2.5 py-1 rounded-md bg-zinc-900 hover:bg-zinc-800 text-zinc-300 border border-zinc-800 transition" data-preset="3년차 개발자 이직 면접 준비 중입니다. 실무 트러블슈팅이랑 왜 그렇게 썼는지 깊게 파고들어 주세요.">
+            3년차 경력 이직
+          </button>
+          <button type="button" class="context-preset-btn text-xs px-2.5 py-1 rounded-md bg-zinc-900 hover:bg-zinc-800 text-zinc-300 border border-zinc-800 transition" data-preset="대학원 진학 면접 준비 중이고, 연구실 교수님 앞에서 이론 이해도를 검증받는 상황입니다.">
+            대학원 진학 면접
+          </button>
+          <button type="button" class="context-preset-btn text-xs px-2.5 py-1 rounded-md bg-zinc-900 hover:bg-zinc-800 text-zinc-300 border border-zinc-800 transition" data-preset="대학생이고 중간·기말고사 서술형 시험 대비 중입니다. 자료에서 시험에 나올 핵심 개념과 정의·원리 위주로 출제해 주세요.">
+            중간 · 기말 서술형
+          </button>
+          <button type="button" class="context-preset-btn text-xs px-2.5 py-1 rounded-md bg-zinc-900 hover:bg-zinc-800 text-zinc-300 border border-zinc-800 transition" data-preset="자격증 및 전공 암기과목 시험 준비 중입니다. 헷갈리기 쉬운 개념, 용어 정의, 예외 사항 위주로 꼼꼼히 확인해 주세요.">
+            자격증 · 개념 암기
+          </button>
+        </div>
+
+        <textarea id="userContextInput" rows="2" placeholder="예: 비전공자 신입 면접 준비 중인데 기초 위주로 물어봐 주세요 / 내일 운영체제 구술시험..."
+          class="w-full bg-[#0b0d11] border border-zinc-800 rounded-lg px-3.5 py-2.5 text-sm text-zinc-200 placeholder-zinc-600 focus:outline-none focus:border-zinc-600 leading-relaxed"></textarea>
+      </div>
+
+      <!-- Reference Material Card -->
+      <div class="bg-[#12151b] border border-zinc-800/90 rounded-xl p-5 sm:p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+          <div>
+            <h2 class="text-sm font-semibold text-zinc-100">참고 자료</h2>
+            <p class="text-xs text-zinc-400 mt-1">강의 노트, 전공 PDF, 기술 문서를 올리거나 텍스트를 직접 붙여넣으세요.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <div class="flex items-center gap-1.5">
+              <label class="text-xs text-zinc-500">압박</label>
+              <select id="initialPressureSelect" class="bg-[#0b0d11] border border-zinc-800 rounded-lg px-2.5 py-1.5 text-xs text-zinc-200 focus:outline-none focus:border-zinc-600">
+                <option value="1">Lv.1 (차분함)</option>
+                <option value="2" selected>Lv.2 (보통)</option>
+                <option value="3">Lv.3 (날카로움)</option>
+                <option value="4">Lv.4 (강한 압박)</option>
+                <option value="5">Lv.5 (극한 압박)</option>
+              </select>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <label class="text-xs text-zinc-500">문항</label>
+              <select id="targetQuestionsSelect" class="bg-[#0b0d11] border border-zinc-800 rounded-lg px-2.5 py-1.5 text-xs text-zinc-200 focus:outline-none focus:border-zinc-600">
+                <option value="3">3문항</option>
+                <option value="5" selected>5문항</option>
+                <option value="10">10문항</option>
+                <option value="0">무제한</option>
+              </select>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <label class="text-xs text-zinc-500">제한시간</label>
+              <select id="timeLimitSelect" class="bg-[#0b0d11] border border-zinc-800 rounded-lg px-2.5 py-1.5 text-xs text-zinc-200 focus:outline-none focus:border-zinc-600">
+                <option value="20">20초</option>
+                <option value="40" selected>40초</option>
+                <option value="60">60초</option>
+                <option value="90">90초</option>
+                <option value="0">제한 없음 (공부 모드)</option>
+              </select>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <label class="text-xs text-zinc-500">생각시간</label>
+              <select id="thinkTimeSelect" class="bg-[#0b0d11] border border-zinc-800 rounded-lg px-2.5 py-1.5 text-xs text-zinc-200 focus:outline-none focus:border-zinc-600">
+                <option value="0" selected>없음</option>
+                <option value="5">5초</option>
+                <option value="10">10초</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mode, Language & Voice Options -->
+        <div class="mb-4 flex flex-wrap items-center gap-x-5 gap-y-2 border-y border-zinc-800/70 py-2.5 text-xs text-zinc-400">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-zinc-500 font-medium">진행</span>
+            <select id="interviewModeSelect" class="bg-[#0b0d11] border border-zinc-800 rounded px-2 py-1 text-xs text-zinc-200 focus:outline-none">
+              <option value="single" selected>단독 평가관</option>
+              <option value="panel">다중 면접관 패널</option>
+              <option value="code">코드 · 이력서 리뷰</option>
+              <option value="exam">시험 대비 (서술 · 암기)</option>
+            </select>
+            <select id="questionFormatSelect" class="bg-[#0b0d11] border border-zinc-800 rounded px-2 py-1 text-xs text-zinc-200 focus:outline-none">
+              <option value="essay" selected>구술 · 서술형</option>
+              <option value="mcq">객관식 4지선다</option>
+              <option value="blank">빈칸 채우기</option>
+              <option value="ox">O / X 퀴즈</option>
+            </select>
+            <select id="difficultySelect" class="bg-[#0b0d11] border border-zinc-800 rounded px-2 py-1 text-xs text-zinc-200 focus:outline-none" title="문제 난이도">
+              <option value="easy" selected>쉬움 (기초·쉽게)</option>
+              <option value="normal">보통 (표준)</option>
+              <option value="hard">어려움 (심화·압박)</option>
+            </select>
+            <select id="interviewLangSelect" class="bg-[#0b0d11] border border-zinc-800 rounded px-2 py-1 text-xs text-zinc-200 focus:outline-none">
+              <option value="ko" selected>한국어</option>
+              <option value="en">English (영어 면접)</option>
+            </select>
+          </div>
+          <label class="inline-flex items-center gap-1.5 cursor-pointer select-none hover:text-zinc-200 transition">
+            <input type="checkbox" id="enableTtsCheckbox" class="rounded bg-zinc-900 border-zinc-700 text-zinc-200 focus:ring-0" />
+            <span>질문 듣기 (TTS)</span>
+          </label>
+          <select id="ttsRateSelect" class="bg-[#0b0d11] border border-zinc-800 rounded px-1.5 py-0.5 text-[11px] text-zinc-300 focus:outline-none" title="음성 속도">
+            <option value="0.85">0.85x</option>
+            <option value="1.0" selected>1.0x</option>
+            <option value="1.15">1.15x</option>
+            <option value="1.3">1.3x</option>
+          </select>
+          <label class="inline-flex items-center gap-1.5 cursor-pointer select-none hover:text-zinc-200 transition">
+            <input type="checkbox" id="enableSttCheckbox" class="rounded bg-zinc-900 border-zinc-700 text-zinc-200 focus:ring-0" />
+            <span>마이크 답변 (STT)</span>
+          </label>
+          <label class="inline-flex items-center gap-1.5 cursor-pointer select-none hover:text-zinc-200 transition">
+            <input type="checkbox" id="enableBeepCheckbox" class="rounded bg-zinc-900 border-zinc-700 text-zinc-200 focus:ring-0" />
+            <span>시간초과 알림음</span>
+          </label>
+        </div>
+
+        <!-- File Dropzone -->
+        <div id="dropZone" class="border border-dashed border-zinc-700/80 hover:border-zinc-500 bg-[#0b0d11]/60 rounded-lg p-5 text-center transition mb-4">
+          <input type="file" id="fileInput" accept=".pdf,.txt,.md,.png,.jpg,.jpeg,.webp" multiple class="hidden" />
+          <input type="file" id="folderInput" webkitdirectory directory multiple class="hidden" />
+          <div class="flex flex-col items-center justify-center gap-2">
+            <svg class="w-5 h-5 text-zinc-500" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 16V4m0 0l-4 4m4-4l4 4M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2"/>
+            </svg>
+            <div class="flex flex-wrap items-center justify-center gap-2 text-xs sm:text-sm font-medium text-zinc-300">
+              <button id="selectFilesBtn" type="button" class="text-zinc-100 underline underline-offset-4 hover:text-white">파일 선택 (여러 개 가능)</button>
+              <span class="text-zinc-600">·</span>
+              <button id="selectFolderBtn" type="button" class="text-zinc-100 underline underline-offset-4 hover:text-white">폴더 선택</button>
+              <span class="text-zinc-400">또는 여기로 파일 · 폴더 드래그</span>
+            </div>
+            <p class="text-[11px] text-zinc-500">PDF(스캔본 OCR 포함), TXT, MD, 이미지(PNG/JPG) 지원</p>
+          </div>
+        </div>
+
+        <!-- PDF Progress & File Info Badge -->
+        <div id="pdfProgressBox" class="hidden mb-4 bg-zinc-900 border border-zinc-800 rounded-lg p-3.5">
+          <div class="flex items-center justify-between text-xs text-zinc-300 mb-1.5">
+            <span id="pdfProgressText">파일 읽는 중...</span>
+            <span id="pdfProgressPercent" class="tabular-nums">0%</span>
+          </div>
+          <div class="w-full bg-zinc-950 rounded-full h-1.5 overflow-hidden">
+            <div id="pdfProgressBar" class="bg-zinc-200 h-1.5 rounded-full transition-all duration-200" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div id="fileBadgeBox" class="hidden mb-4 bg-zinc-900 border border-zinc-800 rounded-lg px-3.5 py-3 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2 text-xs text-zinc-200">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+              <span id="fileInfoText" class="font-medium"></span>
+              <span id="autoDetectBadge" class="hidden text-[11px] px-2 py-0.5 rounded bg-sky-950/60 text-sky-300 border border-sky-800/60"></span>
+            </div>
+            <button id="clearFileBtn" type="button" class="text-xs px-2 py-1 rounded text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800 transition">
+              전체 초기화
+            </button>
+          </div>
+          <div id="loadedFilesList" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <!-- PDF Page Range Selector -->
+        <div id="pdfRangeBox" class="hidden mb-4 flex flex-wrap items-center justify-between gap-3 bg-[#0b0d11] border border-zinc-800 rounded-lg px-3.5 py-2.5 text-xs">
+          <div class="flex flex-wrap items-center gap-2 text-zinc-300">
+            <span class="font-medium text-zinc-400">페이지 범위</span>
+            <input type="number" id="pdfStartPage" min="1" value="1" class="w-14 bg-zinc-900 border border-zinc-800 rounded px-2 py-1 text-center text-zinc-100 tabular-nums focus:outline-none focus:border-zinc-600" />
+            <span class="text-zinc-600">~</span>
+            <input type="number" id="pdfEndPage" min="1" value="1" class="w-14 bg-zinc-900 border border-zinc-800 rounded px-2 py-1 text-center text-zinc-100 tabular-nums focus:outline-none focus:border-zinc-600" />
+            <span id="pdfTotalPageHint" class="text-zinc-500">(전체 1페이지)</span>
+          </div>
+          <button id="reExtractPdfBtn" type="button" class="px-3 py-1 rounded bg-zinc-800 hover:bg-zinc-700 text-zinc-200 font-medium transition">
+            구간 다시 추출
+          </button>
+        </div>
+
+        <!-- Reference Textarea -->
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <label for="referenceMaterial" class="text-xs font-medium text-zinc-400">참고 텍스트</label>
+            <div class="flex items-center gap-2">
+              <span id="charLimitWarning" class="hidden text-[11px] text-amber-400">6,000자 초과 시 핵심 구간을 균등 발췌합니다 (빠른 응답)</span>
+              <span id="charCountText" class="text-xs text-zinc-500 tabular-nums">0자</span>
+            </div>
+          </div>
+          <textarea id="referenceMaterial" rows="8" placeholder="시험 범위나 면접 참고 자료를 붙여넣거나 위에서 파일을 올리세요..."
+            class="w-full bg-[#0b0d11] border border-zinc-800 rounded-lg p-3.5 text-sm text-zinc-200 placeholder-zinc-600 focus:outline-none focus:border-zinc-600 leading-relaxed"></textarea>
+        </div>
+
+        <!-- Extracted Topics Filter -->
+        <div id="topicsBox" class="hidden mt-4 bg-[#0b0d11] border border-zinc-800 rounded-lg p-3.5 space-y-2">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-medium text-zinc-300">집중 연습할 단원 · 주제 선택</span>
+            <button id="clearTopicsBtn" type="button" class="text-[11px] text-zinc-500 hover:text-zinc-300">선택 해제</button>
+          </div>
+          <div id="topicsChipList" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <!-- Advance Mode Choice Before Starting -->
+        <div class="mt-4 space-y-2">
+          <div class="text-xs font-medium text-zinc-400">다음 질문 진행 방식</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <button type="button" id="advanceReviewBtn" data-advance-mode="review" class="advance-mode-card text-left p-3 rounded-lg border transition bg-[#0b0d11]">
+              <div class="text-xs font-semibold text-zinc-100">확인 후 다음 질문</div>
+              <div class="text-[11px] text-zinc-400 mt-0.5">답변 채점 결과와 모범 답안을 먼저 확인한 뒤, 버튼을 눌러 다음 질문으로 넘어갑니다.</div>
+            </button>
+            <button type="button" id="advanceAutoBtn" data-advance-mode="auto" class="advance-mode-card text-left p-3 rounded-lg border transition bg-[#0b0d11]">
+              <div class="text-xs font-semibold text-zinc-100">바로바로 다음 질문</div>
+              <div class="text-[11px] text-zinc-400 mt-0.5">답변을 제출하면 채점과 동시에 다음 질문이 바로 나오고 제한시간이 시작됩니다.</div>
+            </button>
+          </div>
+        </div>
+
+        <div class="mt-4 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-2">
+          <div id="setupRuleHint" class="text-xs text-zinc-500">
+            70점 미만 또는 제한시간 초과 시 압박 +1 · 80점 이상 시 -1
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="extractTopicsBtn" type="button" class="px-3.5 py-2.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-zinc-200 border border-zinc-800 font-medium text-sm transition flex items-center justify-center">
+              단원 추출
+            </button>
+            <button id="generateStudyGuideBtn" type="button" class="px-4 py-2.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-zinc-200 border border-zinc-800 font-medium text-sm transition flex items-center justify-center">
+              예상 질문 10개 뽑기
+            </button>
+            <button id="startInterviewBtn" class="px-5 py-2.5 rounded-lg bg-zinc-100 hover:bg-white text-zinc-950 font-semibold text-sm transition flex items-center justify-center">
+              면접 시작
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 2: Interview View -->
+    <section id="interviewView" class="hidden space-y-5">
+      <!-- Status Bar -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div class="bg-[#12151b] border border-zinc-800/90 rounded-xl p-3.5">
+          <div class="text-[11px] text-zinc-500 mb-1">진행 문항</div>
+          <div id="questionNumberDisplay" class="text-lg font-bold text-zinc-100 tabular-nums">Q1</div>
+        </div>
+        <div class="bg-[#12151b] border border-zinc-800/90 rounded-xl p-3.5">
+          <div class="text-[11px] text-zinc-500 mb-1">압박 레벨</div>
+          <div class="flex items-center gap-2">
+            <span id="pressureLevelDisplay" class="text-lg font-bold text-amber-400 tabular-nums">Lv.2</span>
+            <span id="pressureToneBadge" class="text-[11px] px-1.5 py-0.5 rounded bg-zinc-900 text-zinc-400 border border-zinc-800">객관적 평가관</span>
+          </div>
+        </div>
+        <div id="timerCard" class="bg-[#12151b] border border-zinc-800/90 rounded-xl p-3.5 transition">
+          <div id="timerLimitLabel" class="text-[11px] text-zinc-500 mb-1">소요 시간 (기준 40초)</div>
+          <div class="flex items-baseline gap-1.5">
+            <span id="timerDisplay" class="text-lg font-bold text-emerald-400 tabular-nums">00.0초</span>
+            <span id="timerWarningTag" class="hidden text-[11px] font-semibold text-rose-400">초과</span>
+          </div>
+        </div>
+        <div class="bg-[#12151b] border border-zinc-800/90 rounded-xl p-3.5 flex flex-col justify-between">
+          <div class="text-[11px] text-zinc-500">제어</div>
+          <button id="endInterviewBtn" class="mt-1 w-full py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-xs font-medium text-zinc-300 transition">
+            종료 및 결과 보기
+          </button>
+        </div>
+      </div>
+
+      <!-- Previous Evaluation Feedback Card -->
+      <div id="feedbackCard" class="hidden bg-[#12151b] border border-zinc-800/90 rounded-xl p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-800/80 pb-3">
+          <div class="flex items-center gap-3">
+            <span class="text-xs font-medium text-zinc-400">직전 답변 평가</span>
+            <span id="lastScoreBadge" class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-zinc-800 text-zinc-100 tabular-nums">0점</span>
+            <span id="lastTimeBadge" class="text-xs text-zinc-500 tabular-nums">0초</span>
+          </div>
+          <div id="pressureDeltaBadge" class="text-xs font-medium px-2.5 py-1 rounded-md bg-zinc-900 text-zinc-300 border border-zinc-800">
+            압박 레벨 유지
+          </div>
+        </div>
+
+        <p id="critiqueText" class="text-sm text-zinc-200 leading-relaxed bg-[#0b0d11] p-3.5 rounded-lg border border-zinc-800/80"></p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+          <div class="bg-[#0b0d11] border border-zinc-800/80 rounded-lg p-3">
+            <div class="font-semibold text-emerald-400 mb-1.5">포함된 핵심 개념</div>
+            <div id="matchedKeywordsList" class="flex flex-wrap gap-1.5"></div>
+          </div>
+          <div class="bg-[#0b0d11] border border-zinc-800/80 rounded-lg p-3">
+            <div class="font-semibold text-rose-400 mb-1.5">누락된 핵심 개념</div>
+            <div id="missingKeywordsList" class="flex flex-wrap gap-1.5"></div>
+          </div>
+        </div>
+
+        <div id="structureFeedbackBox" class="hidden bg-[#0b0d11] border border-zinc-800/80 rounded-lg px-3.5 py-2.5 text-xs flex flex-wrap items-center gap-2">
+          <span class="font-semibold text-zinc-300">답변 구조(두괄식·STAR):</span>
+          <span id="structureScoreBadge" class="px-2 py-0.5 rounded bg-zinc-800 text-zinc-200 font-semibold tabular-nums">0점</span>
+          <span id="structureFeedbackText" class="text-zinc-400"></span>
+        </div>
+
+        <div id="modelAnswerBox" class="hidden bg-[#0b0d11] border border-zinc-800/80 rounded-lg p-3.5 text-xs space-y-1">
+          <div class="font-semibold text-sky-400">모범 답안 예시</div>
+          <p id="modelAnswerText" class="text-zinc-300 leading-relaxed"></p>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-end gap-2 pt-1">
+          <button id="retryQuestionBtn" type="button" class="text-xs px-3 py-1.5 rounded-md bg-zinc-900 hover:bg-zinc-800 text-zinc-300 border border-zinc-800 transition">
+            방금 질문 다시 답하기
+          </button>
+          <button id="proceedNextBtn" type="button" class="hidden text-xs px-4 py-1.5 rounded-md bg-zinc-100 hover:bg-white text-zinc-950 font-semibold transition">
+            다음 질문 시작하기
+          </button>
+        </div>
+      </div>
+
+      <!-- Examiner Question Card -->
+      <div id="examinerCard" class="bg-[#12151b] border border-zinc-700/80 rounded-xl p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div class="flex items-center gap-2">
+            <span id="examinerRoleBadge" class="px-2 py-0.5 rounded bg-zinc-800 text-zinc-200 text-[11px] font-semibold">
+              질문
+            </span>
+            <span id="examinerStatusText" class="text-xs text-zinc-400">핵심 개념 위주로 간결하게 답변하세요.</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button id="easierQuestionBtn" type="button" class="text-xs px-2.5 py-1 rounded-md bg-zinc-900 hover:bg-zinc-800 text-sky-300 border border-zinc-800 transition">
+              좀 더 쉽게
+            </button>
+            <button id="hintBtn" type="button" class="text-xs px-2.5 py-1 rounded-md bg-zinc-900 hover:bg-zinc-800 text-amber-300 border border-zinc-800 transition">
+              힌트 (-5점)
+            </button>
+            <button id="speakQuestionBtn" type="button" class="text-xs px-2.5 py-1 rounded-md bg-zinc-900 hover:bg-zinc-800 text-zinc-300 border border-zinc-800 transition">
+              다시 듣기
+            </button>
+            <button id="nextTopicBtn" type="button" class="text-xs px-2.5 py-1 rounded-md bg-zinc-900 hover:bg-zinc-800 text-zinc-300 border border-zinc-800 transition">
+              다른 주제로 전환
+            </button>
+          </div>
+        </div>
+        <div id="questionBox" class="text-base sm:text-lg font-semibold text-zinc-100 leading-relaxed min-h-[3rem]">
+          질문을 생성하고 있습니다...
+        </div>
+        <div id="thinkTimeBanner" class="hidden mt-3 bg-[#0b0d11] border border-zinc-800 rounded-lg px-3.5 py-2 flex items-center justify-between text-xs">
+          <span id="thinkTimeText" class="text-zinc-300 font-medium tabular-nums">생각 시간: 5초</span>
+          <button id="skipThinkBtn" type="button" class="text-zinc-200 underline underline-offset-4 hover:text-white">바로 답변 시작</button>
+        </div>
+        <div id="hintBox" class="hidden mt-3 bg-[#0b0d11] border border-amber-900/50 rounded-lg px-3.5 py-2.5 text-xs text-amber-200/90"></div>
+      </div>
+
+      <!-- Target Reached Banner -->
+      <div id="targetCompleteBox" class="hidden bg-[#12151b] border border-emerald-800/60 rounded-xl p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div>
+          <div class="text-sm font-semibold text-emerald-300">목표 문항을 모두 마쳤습니다.</div>
+          <p class="text-xs text-zinc-400 mt-0.5">결과 리포트를 확인하거나 이어서 추가 연습을 진행할 수 있습니다.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="continueExtraBtn" type="button" class="px-3.5 py-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-zinc-200 text-xs font-medium border border-zinc-800 transition">
+            계속 연습
+          </button>
+          <button id="finishTargetBtn" type="button" class="px-4 py-2 rounded-lg bg-zinc-100 hover:bg-white text-zinc-950 text-xs font-semibold transition">
+            결과 리포트 보기
+          </button>
+        </div>
+      </div>
+
+      <!-- User Answer Input Card -->
+      <div id="answerInputCard" class="bg-[#12151b] border border-zinc-800/90 rounded-xl p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <label for="userAnswerInput" class="text-xs font-medium text-zinc-300">답변 입력 <span class="text-zinc-500 font-normal ml-1">Ctrl + Enter 제출</span></label>
+          <span id="micStatusText" class="text-xs text-zinc-500">두루뭉술한 표현은 감점됩니다.</span>
+        </div>
+        <div id="quickChoiceBox" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+        <textarea id="userAnswerInput" rows="4" placeholder="답변을 입력하세요..."
+          class="w-full bg-[#0b0d11] border border-zinc-800 rounded-lg p-3.5 text-sm text-zinc-100 placeholder-zinc-600 focus:outline-none focus:border-zinc-600 leading-relaxed"></textarea>
+        <div id="codeInputBox" class="hidden space-y-1">
+          <label for="codeAnswerInput" class="text-[11px] font-medium text-zinc-400">코드 · SQL · 수식 첨부 (선택)</label>
+          <textarea id="codeAnswerInput" rows="3" placeholder="예: SELECT ... / O(N log N) ..."
+            class="w-full bg-[#0b0d11] border border-zinc-800 rounded-lg p-3 text-xs font-mono text-zinc-200 placeholder-zinc-600 focus:outline-none focus:border-zinc-600"></textarea>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <button id="micBtn" type="button" class="hidden px-3.5 py-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-zinc-200 border border-zinc-800 text-xs font-medium transition">
+              음성으로 답변
+            </button>
+            <button id="toggleCodeInputBtn" type="button" class="px-3 py-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-zinc-300 border border-zinc-800 text-xs font-medium transition">
+              코드 · 수식 첨부
+            </button>
+          </div>
+          <button id="submitAnswerBtn" class="ml-auto px-5 py-2 rounded-lg bg-zinc-100 hover:bg-white disabled:bg-zinc-800 disabled:text-zinc-500 text-zinc-950 font-semibold text-sm transition">
+            답변 제출
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 3: Summary Report View -->
+    <section id="reportView" class="hidden space-y-6">
+      <div class="bg-[#12151b] border border-zinc-800/90 rounded-xl p-6 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-zinc-800 pb-4">
+          <div>
+            <h2 class="text-lg font-bold text-zinc-100">평가 리포트</h2>
+            <p class="text-xs text-zinc-400 mt-0.5">전체 문항 채점 결과와 놓친 핵심 개념 요약입니다.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="retryWrongOnlyBtn" type="button" class="hidden px-3.5 py-2 rounded-lg bg-rose-950/60 hover:bg-rose-900/60 text-rose-200 text-xs font-medium border border-rose-800/60 transition">
+              오답만 다시 풀기
+            </button>
+            <button id="printReportBtn" type="button" class="px-3.5 py-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-zinc-200 text-xs font-medium border border-zinc-800 transition">
+              인쇄 · PDF 저장
+            </button>
+            <button id="copyMarkdownBtn" class="px-3.5 py-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-zinc-200 text-xs font-medium border border-zinc-800 transition">
+              마크다운 복사
+            </button>
+            <button id="restartBtn" class="px-4 py-2 rounded-lg bg-zinc-100 hover:bg-white text-zinc-950 text-xs font-semibold transition">
+              새 연습 시작
+            </button>
+          </div>
+        </div>
+
+        <!-- KPI Summary -->
+        <div class="grid grid-cols-3 gap-3">
+          <div class="bg-[#0b0d11] border border-zinc-800 rounded-lg p-4 text-center">
+            <div class="text-[11px] text-zinc-500 mb-1">평균 점수</div>
+            <div id="reportAvgScore" class="text-2xl font-bold text-zinc-100 tabular-nums">0점</div>
+          </div>
+          <div class="bg-[#0b0d11] border border-zinc-800 rounded-lg p-4 text-center">
+            <div class="text-[11px] text-zinc-500 mb-1">답변 문항</div>
+            <div id="reportTotalQuestions" class="text-2xl font-bold text-zinc-100 tabular-nums">0문항</div>
+          </div>
+          <div class="bg-[#0b0d11] border border-zinc-800 rounded-lg p-4 text-center">
+            <div class="text-[11px] text-zinc-500 mb-1">평균 시간</div>
+            <div id="reportAvgTime" class="text-2xl font-bold text-zinc-100 tabular-nums">0초</div>
+          </div>
+        </div>
+
+        <!-- Aggregated Missing Keywords -->
+        <div class="bg-[#0b0d11] border border-zinc-800 rounded-lg p-4">
+          <h3 class="text-xs font-semibold text-rose-400 mb-2">복습이 필요한 누락 키워드</h3>
+          <div id="reportMissingKeywords" class="flex flex-wrap gap-1.5 text-xs"></div>
+        </div>
+
+        <!-- Detailed History -->
+        <div class="space-y-3">
+          <h3 class="text-xs font-semibold text-zinc-400">문항별 상세 기록</h3>
+          <div id="reportHistoryList" class="space-y-3"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- API Key Settings Modal -->
+  <div id="settingsModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[#12151b] border border-zinc-800 rounded-xl max-w-md w-full p-6 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h3 class="text-sm font-semibold text-zinc-100">API · 모델 설정</h3>
+        <button id="closeSettingsBtn" class="text-zinc-500 hover:text-zinc-200 text-base">✕</button>
+      </div>
+
+      <!-- Provider Tabs -->
+      <div class="grid grid-cols-2 gap-1.5 bg-[#0b0d11] p-1 rounded-lg border border-zinc-800">
+        <button id="providerGeminiBtn" type="button" class="py-1.5 rounded-md text-xs font-medium transition">
+          Google Gemini
+        </button>
+        <button id="providerOpenaiBtn" type="button" class="py-1.5 rounded-md text-xs font-medium transition">
+          OpenAI (GPT)
+        </button>
+      </div>
+
+      <p class="text-xs text-zinc-400 leading-relaxed">
+        각 계정에서 발급한 API 키를 등록해 두면 언제든 전환해 사용할 수 있습니다. 키는 <code class="text-zinc-300">localStorage</code>에만 저장됩니다.
+        <a id="providerKeyLink" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="text-zinc-200 underline underline-offset-2 ml-1">Google AI Studio에서 키 발급</a>
+      </p>
+
+      <div class="space-y-3">
+        <div>
+          <div class="flex items-center justify-between mb-1">
+            <label id="apiKeyLabel" class="block text-xs font-medium text-zinc-400">Gemini API Key</label>
+            <span id="providerSavedHint" class="text-[11px] text-zinc-500"></span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <input type="password" id="apiKeyInput" placeholder="AIzaSy..." class="flex-1 bg-[#0b0d11] border border-zinc-800 rounded-lg px-3.5 py-2 text-sm text-zinc-100 focus:outline-none focus:border-zinc-600" />
+            <button id="toggleKeyVisibilityBtn" type="button" class="shrink-0 px-2.5 py-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-xs text-zinc-300 border border-zinc-800 transition">
+              보기
+            </button>
+          </div>
+        </div>
+        <div>
+          <div class="flex items-center justify-between mb-1">
+            <label class="block text-xs font-medium text-zinc-400">모델 선택</label>
+            <button id="refreshModelsBtn" type="button" class="text-[11px] text-zinc-400 hover:text-zinc-200 underline underline-offset-2 transition">
+              내 계정 최신 모델 불러오기
+            </button>
+          </div>
+          <select id="modelSelect" class="w-full bg-[#0b0d11] border border-zinc-800 rounded-lg px-3.5 py-2 text-sm text-zinc-100 focus:outline-none focus:border-zinc-600"></select>
+        </div>
+        <div id="customModelBox" class="hidden">
+          <label class="block text-xs font-medium text-zinc-400 mb-1">모델 ID 직접 입력</label>
+          <input type="text" id="customModelInput" placeholder="예: o3, gpt-4.5-preview, gemini-2.5-pro" class="w-full bg-[#0b0d11] border border-zinc-800 rounded-lg px-3.5 py-2 text-sm text-zinc-100 focus:outline-none focus:border-zinc-600" />
+        </div>
+      </div>
+
+      <div id="apiTestResult" class="hidden text-xs px-3 py-2 rounded-lg border"></div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
+        <button id="testApiKeyBtn" type="button" class="px-3 py-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-xs text-zinc-200 font-medium border border-zinc-800 transition">
+          연결 테스트
+        </button>
+        <div class="flex items-center gap-2">
+          <button id="deleteApiKeyBtn" type="button" class="px-3.5 py-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-xs text-rose-400 font-medium border border-zinc-800">
+            현재 키 삭제
+          </button>
+          <button id="saveSettingsBtn" type="button" class="px-4 py-2 rounded-lg bg-zinc-100 hover:bg-white text-xs text-zinc-950 font-semibold">
+            저장
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- History & Wrong-Answer Note Modal -->
+  <div id="historyModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[#12151b] border border-zinc-800 rounded-xl max-w-2xl w-full max-h-[85vh] flex flex-col shadow-2xl">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-zinc-800">
+        <div>
+          <h3 class="text-sm font-semibold text-zinc-100">지난 면접 기록 · 오답노트</h3>
+          <p class="text-xs text-zinc-400 mt-0.5">브라우저에 저장된 최근 기록과 반복해서 놓친 키워드입니다.</p>
+        </div>
+        <button id="closeHistoryBtn" class="text-zinc-500 hover:text-zinc-200 text-base">✕</button>
+      </div>
+
+      <div class="p-6 overflow-y-auto space-y-5 flex-1">
+        <div class="bg-[#0b0d11] border border-zinc-800 rounded-lg p-4">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-semibold text-zinc-300">최근 성적 추이</span>
+            <span class="text-[11px] text-zinc-500">최근 10회 평균 점수</span>
+          </div>
+          <div id="historyTrendChart" class="w-full h-24 flex items-center justify-center text-xs text-zinc-500"></div>
+        </div>
+
+        <div class="bg-[#0b0d11] border border-zinc-800 rounded-lg p-4">
+          <div class="flex items-center justify-between mb-2">
+            <div class="text-xs font-semibold text-rose-400">자주 놓친 키워드</div>
+            <button id="practiceWeakBtn" type="button" class="text-[11px] px-2.5 py-1 rounded bg-zinc-900 hover:bg-zinc-800 text-zinc-200 border border-zinc-800 transition">
+              약점 집중 재시험
+            </button>
+          </div>
+          <div id="weakKeywordsSummary" class="flex flex-wrap gap-1.5 text-xs"></div>
+        </div>
+
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h4 class="text-xs font-semibold text-zinc-300">최근 세션</h4>
+            <button id="clearHistoryBtn" type="button" class="text-xs text-zinc-500 hover:text-rose-400 transition">전체 삭제</button>
+          </div>
+          <div id="pastSessionsList" class="space-y-2.5"></div>
+        </div>
+      </div>
+
+      <div class="px-6 py-3.5 border-t border-zinc-800 flex flex-wrap items-center justify-between gap-2">
+        <span class="text-[11px] text-zinc-500">저장된 세트와 기록을 파일로 백업할 수 있습니다.</span>
+        <div class="flex items-center gap-2">
+          <input type="file" id="importDataInput" accept=".json" class="hidden" />
+          <button id="importDataBtn" type="button" class="px-3 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-xs text-zinc-200 border border-zinc-800 transition">
+            백업 불러오기
+          </button>
+          <button id="exportDataBtn" type="button" class="px-3.5 py-1.5 rounded-lg bg-zinc-100 hover:bg-white text-xs text-zinc-950 font-semibold transition">
+            백업 내보내기 (.json)
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Study Guide Modal (Expected Questions) -->
+  <div id="studyGuideModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[#12151b] border border-zinc-800 rounded-xl max-w-3xl w-full max-h-[85vh] flex flex-col shadow-2xl">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-zinc-800">
+        <div>
+          <h3 class="text-sm font-semibold text-zinc-100">핵심 예상 질문지</h3>
+          <p class="text-xs text-zinc-400 mt-0.5">참고 자료와 응시자 상황을 바탕으로 뽑은 예상 질문과 핵심 답안입니다.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="toggleFlashcardBtn" type="button" class="text-xs px-2.5 py-1 rounded-md bg-zinc-900 hover:bg-zinc-800 text-zinc-200 border border-zinc-800 transition">
+            플래시카드 모드
+          </button>
+          <button id="closeStudyGuideBtn" class="text-zinc-500 hover:text-zinc-200 text-base">✕</button>
+        </div>
+      </div>
+      <div id="studyGuideList" class="p-6 overflow-y-auto space-y-3 flex-1"></div>
+      <div id="flashcardContainer" class="hidden p-6 flex-1 flex flex-col justify-between space-y-4">
+        <div class="bg-[#0b0d11] border border-zinc-800 rounded-xl p-6 space-y-4 min-h-[200px] flex flex-col justify-center">
+          <div id="flashcardIndexText" class="text-[11px] text-zinc-500">1 / 10</div>
+          <div id="flashcardQuestionText" class="text-base font-semibold text-zinc-100 leading-relaxed"></div>
+          <div id="flashcardAnswerArea" class="hidden pt-3 border-t border-zinc-800 space-y-2">
+            <div id="flashcardKeywords" class="flex flex-wrap gap-1.5"></div>
+            <p id="flashcardSampleAnswer" class="text-xs text-zinc-300 leading-relaxed"></p>
+          </div>
+        </div>
+        <div class="flex items-center justify-between">
+          <button id="flashcardPrevBtn" type="button" class="px-3 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-xs text-zinc-200 border border-zinc-800">이전</button>
+          <button id="flashcardFlipBtn" type="button" class="px-4 py-1.5 rounded-lg bg-zinc-100 hover:bg-white text-xs text-zinc-950 font-semibold">답변 보기</button>
+          <button id="flashcardNextBtn" type="button" class="px-3 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-xs text-zinc-200 border border-zinc-800">다음</button>
+        </div>
+      </div>
+      <div class="px-6 py-3.5 border-t border-zinc-800 flex items-center justify-end gap-2">
+        <button id="copyStudyGuideBtn" type="button" class="px-3.5 py-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-xs text-zinc-200 font-medium border border-zinc-800 transition">
+          마크다운 복사
+        </button>
+        <button id="startFromGuideBtn" type="button" class="px-4 py-2 rounded-lg bg-zinc-100 hover:bg-white text-xs text-zinc-950 font-semibold transition">
+          이대로 면접 시작
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Configure PDF.js worker
+    if (window.pdfjsLib) {
+      pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    }
+
+    // State
+    const state = {
+      provider: localStorage.getItem('api_provider') || 'gemini',
+      modalProvider: localStorage.getItem('api_provider') || 'gemini',
+      apiKeys: {
+        gemini: localStorage.getItem('gemini_api_key') || '',
+        openai: localStorage.getItem('openai_api_key') || ''
+      },
+      models: {
+        gemini: localStorage.getItem('gemini_model') || 'gemini-3.5-flash-lite',
+        openai: localStorage.getItem('openai_model') || 'gpt-4.1'
+      },
+      fetchedModels: {
+        gemini: null,
+        openai: null
+      },
+      userContext: localStorage.getItem('user_interview_context') || '',
+      referenceMaterial: '',
+      pressureLevel: 2,
+      targetQuestions: 5,
+      timeLimitSeconds: 40,
+      thinkTimeSeconds: 0,
+      thinkInterval: null,
+      interviewMode: 'single',
+      questionFormat: 'essay',
+      difficulty: 'easy',
+      interviewLang: 'ko',
+      advanceMode: localStorage.getItem('advance_mode') || 'review',
+      pendingNextQuestion: '',
+      pendingNextChoices: [],
+      currentChoices: [],
+      ttsRate: parseFloat(localStorage.getItem('tts_rate') || '1.0'),
+      theme: localStorage.getItem('app_theme') || 'dark',
+      enableTTS: localStorage.getItem('enable_tts') === 'true',
+      enableSTT: localStorage.getItem('enable_stt') === 'true',
+      enableBeep: localStorage.getItem('enable_beep') === 'true',
+      beepedForCurrent: false,
+      pdfDoc: null,
+      pdfFileName: '',
+      loadedFiles: [],
+      extractedTopics: [],
+      selectedTopics: [],
+      currentQuestion: '',
+      questionCount: 0,
+      timerStart: null,
+      timerInterval: null,
+      elapsedSeconds: 0,
+      history: [],
+      isLoading: false,
+      recognition: null,
+      isListening: false,
+      isStartingMic: false,
+      tempRetryTopics: false,
+      _savedTopicsBeforeRetry: null,
+      usedHintForCurrent: false,
+      isRetryingLast: false,
+      studyGuideItems: [],
+      flashcardMode: false,
+      flashcardIdx: 0
+    };
+
+    // DOM Elements
+    const el = {
+      apiKeyStatusBadge: document.getElementById('apiKeyStatusBadge'),
+      headerSubtitle: document.getElementById('headerSubtitle'),
+      themeToggleBtn: document.getElementById('themeToggleBtn'),
+      openHistoryBtn: document.getElementById('openHistoryBtn'),
+      historyModal: document.getElementById('historyModal'),
+      closeHistoryBtn: document.getElementById('closeHistoryBtn'),
+      historyTrendChart: document.getElementById('historyTrendChart'),
+      practiceWeakBtn: document.getElementById('practiceWeakBtn'),
+      weakKeywordsSummary: document.getElementById('weakKeywordsSummary'),
+      pastSessionsList: document.getElementById('pastSessionsList'),
+      clearHistoryBtn: document.getElementById('clearHistoryBtn'),
+
+      openSettingsBtn: document.getElementById('openSettingsBtn'),
+      settingsModal: document.getElementById('settingsModal'),
+      closeSettingsBtn: document.getElementById('closeSettingsBtn'),
+      providerGeminiBtn: document.getElementById('providerGeminiBtn'),
+      providerOpenaiBtn: document.getElementById('providerOpenaiBtn'),
+      providerKeyLink: document.getElementById('providerKeyLink'),
+      apiKeyLabel: document.getElementById('apiKeyLabel'),
+      providerSavedHint: document.getElementById('providerSavedHint'),
+      apiKeyInput: document.getElementById('apiKeyInput'),
+      toggleKeyVisibilityBtn: document.getElementById('toggleKeyVisibilityBtn'),
+      refreshModelsBtn: document.getElementById('refreshModelsBtn'),
+      apiTestResult: document.getElementById('apiTestResult'),
+      testApiKeyBtn: document.getElementById('testApiKeyBtn'),
+      modelSelect: document.getElementById('modelSelect'),
+      customModelBox: document.getElementById('customModelBox'),
+      customModelInput: document.getElementById('customModelInput'),
+      saveSettingsBtn: document.getElementById('saveSettingsBtn'),
+      deleteApiKeyBtn: document.getElementById('deleteApiKeyBtn'),
+
+      setupView: document.getElementById('setupView'),
+      interviewView: document.getElementById('interviewView'),
+      reportView: document.getElementById('reportView'),
+
+      savedPresetsList: document.getElementById('savedPresetsList'),
+      savePresetBtn: document.getElementById('savePresetBtn'),
+      generateStudyGuideBtn: document.getElementById('generateStudyGuideBtn'),
+      extractTopicsBtn: document.getElementById('extractTopicsBtn'),
+      topicsBox: document.getElementById('topicsBox'),
+      topicsChipList: document.getElementById('topicsChipList'),
+      clearTopicsBtn: document.getElementById('clearTopicsBtn'),
+      studyGuideModal: document.getElementById('studyGuideModal'),
+      closeStudyGuideBtn: document.getElementById('closeStudyGuideBtn'),
+      toggleFlashcardBtn: document.getElementById('toggleFlashcardBtn'),
+      studyGuideList: document.getElementById('studyGuideList'),
+      flashcardContainer: document.getElementById('flashcardContainer'),
+      flashcardIndexText: document.getElementById('flashcardIndexText'),
+      flashcardQuestionText: document.getElementById('flashcardQuestionText'),
+      flashcardAnswerArea: document.getElementById('flashcardAnswerArea'),
+      flashcardKeywords: document.getElementById('flashcardKeywords'),
+      flashcardSampleAnswer: document.getElementById('flashcardSampleAnswer'),
+      flashcardPrevBtn: document.getElementById('flashcardPrevBtn'),
+      flashcardFlipBtn: document.getElementById('flashcardFlipBtn'),
+      flashcardNextBtn: document.getElementById('flashcardNextBtn'),
+      copyStudyGuideBtn: document.getElementById('copyStudyGuideBtn'),
+      startFromGuideBtn: document.getElementById('startFromGuideBtn'),
+
+      initialPressureSelect: document.getElementById('initialPressureSelect'),
+      targetQuestionsSelect: document.getElementById('targetQuestionsSelect'),
+      timeLimitSelect: document.getElementById('timeLimitSelect'),
+      thinkTimeSelect: document.getElementById('thinkTimeSelect'),
+      interviewModeSelect: document.getElementById('interviewModeSelect'),
+      questionFormatSelect: document.getElementById('questionFormatSelect'),
+      difficultySelect: document.getElementById('difficultySelect'),
+      interviewLangSelect: document.getElementById('interviewLangSelect'),
+      advanceReviewBtn: document.getElementById('advanceReviewBtn'),
+      advanceAutoBtn: document.getElementById('advanceAutoBtn'),
+      proceedNextBtn: document.getElementById('proceedNextBtn'),
+      ttsRateSelect: document.getElementById('ttsRateSelect'),
+      enableTtsCheckbox: document.getElementById('enableTtsCheckbox'),
+      enableSttCheckbox: document.getElementById('enableSttCheckbox'),
+      enableBeepCheckbox: document.getElementById('enableBeepCheckbox'),
+      exportDataBtn: document.getElementById('exportDataBtn'),
+      importDataBtn: document.getElementById('importDataBtn'),
+      importDataInput: document.getElementById('importDataInput'),
+      userContextInput: document.getElementById('userContextInput'),
+      clearContextBtn: document.getElementById('clearContextBtn'),
+      dropZone: document.getElementById('dropZone'),
+      fileInput: document.getElementById('fileInput'),
+      folderInput: document.getElementById('folderInput'),
+      selectFilesBtn: document.getElementById('selectFilesBtn'),
+      selectFolderBtn: document.getElementById('selectFolderBtn'),
+      pdfProgressBox: document.getElementById('pdfProgressBox'),
+      pdfProgressText: document.getElementById('pdfProgressText'),
+      pdfProgressPercent: document.getElementById('pdfProgressPercent'),
+      pdfProgressBar: document.getElementById('pdfProgressBar'),
+      fileBadgeBox: document.getElementById('fileBadgeBox'),
+      fileInfoText: document.getElementById('fileInfoText'),
+      autoDetectBadge: document.getElementById('autoDetectBadge'),
+      loadedFilesList: document.getElementById('loadedFilesList'),
+      clearFileBtn: document.getElementById('clearFileBtn'),
+      pdfRangeBox: document.getElementById('pdfRangeBox'),
+      pdfStartPage: document.getElementById('pdfStartPage'),
+      pdfEndPage: document.getElementById('pdfEndPage'),
+      pdfTotalPageHint: document.getElementById('pdfTotalPageHint'),
+      reExtractPdfBtn: document.getElementById('reExtractPdfBtn'),
+      referenceMaterial: document.getElementById('referenceMaterial'),
+      charCountText: document.getElementById('charCountText'),
+      charLimitWarning: document.getElementById('charLimitWarning'),
+      startInterviewBtn: document.getElementById('startInterviewBtn'),
+
+      questionNumberDisplay: document.getElementById('questionNumberDisplay'),
+      pressureLevelDisplay: document.getElementById('pressureLevelDisplay'),
+      pressureToneBadge: document.getElementById('pressureToneBadge'),
+      timerCard: document.getElementById('timerCard'),
+      timerLimitLabel: document.getElementById('timerLimitLabel'),
+      timerDisplay: document.getElementById('timerDisplay'),
+      timerWarningTag: document.getElementById('timerWarningTag'),
+      endInterviewBtn: document.getElementById('endInterviewBtn'),
+
+      feedbackCard: document.getElementById('feedbackCard'),
+      lastScoreBadge: document.getElementById('lastScoreBadge'),
+      lastTimeBadge: document.getElementById('lastTimeBadge'),
+      pressureDeltaBadge: document.getElementById('pressureDeltaBadge'),
+      critiqueText: document.getElementById('critiqueText'),
+      matchedKeywordsList: document.getElementById('matchedKeywordsList'),
+      missingKeywordsList: document.getElementById('missingKeywordsList'),
+      structureFeedbackBox: document.getElementById('structureFeedbackBox'),
+      structureScoreBadge: document.getElementById('structureScoreBadge'),
+      structureFeedbackText: document.getElementById('structureFeedbackText'),
+      modelAnswerBox: document.getElementById('modelAnswerBox'),
+      modelAnswerText: document.getElementById('modelAnswerText'),
+      retryQuestionBtn: document.getElementById('retryQuestionBtn'),
+
+      examinerCard: document.getElementById('examinerCard'),
+      examinerRoleBadge: document.getElementById('examinerRoleBadge'),
+      examinerStatusText: document.getElementById('examinerStatusText'),
+      easierQuestionBtn: document.getElementById('easierQuestionBtn'),
+      hintBtn: document.getElementById('hintBtn'),
+      hintBox: document.getElementById('hintBox'),
+      speakQuestionBtn: document.getElementById('speakQuestionBtn'),
+      nextTopicBtn: document.getElementById('nextTopicBtn'),
+      questionBox: document.getElementById('questionBox'),
+      thinkTimeBanner: document.getElementById('thinkTimeBanner'),
+      thinkTimeText: document.getElementById('thinkTimeText'),
+      skipThinkBtn: document.getElementById('skipThinkBtn'),
+      targetCompleteBox: document.getElementById('targetCompleteBox'),
+      continueExtraBtn: document.getElementById('continueExtraBtn'),
+      finishTargetBtn: document.getElementById('finishTargetBtn'),
+      answerInputCard: document.getElementById('answerInputCard'),
+      micStatusText: document.getElementById('micStatusText'),
+      quickChoiceBox: document.getElementById('quickChoiceBox'),
+      userAnswerInput: document.getElementById('userAnswerInput'),
+      codeInputBox: document.getElementById('codeInputBox'),
+      codeAnswerInput: document.getElementById('codeAnswerInput'),
+      toggleCodeInputBtn: document.getElementById('toggleCodeInputBtn'),
+      micBtn: document.getElementById('micBtn'),
+      submitAnswerBtn: document.getElementById('submitAnswerBtn'),
+
+      retryWrongOnlyBtn: document.getElementById('retryWrongOnlyBtn'),
+      printReportBtn: document.getElementById('printReportBtn'),
+      copyMarkdownBtn: document.getElementById('copyMarkdownBtn'),
+      restartBtn: document.getElementById('restartBtn'),
+      reportAvgScore: document.getElementById('reportAvgScore'),
+      reportTotalQuestions: document.getElementById('reportTotalQuestions'),
+      reportAvgTime: document.getElementById('reportAvgTime'),
+      reportMissingKeywords: document.getElementById('reportMissingKeywords'),
+      reportHistoryList: document.getElementById('reportHistoryList')
+    };
+
+    // Pressure Level Metadata
+    function getPressureMeta(level) {
+      const map = {
+        1: { label: '차분한 교수님', color: 'text-emerald-400' },
+        2: { label: '객관적 평가관', color: 'text-sky-400' },
+        3: { label: '날카로운 면접관', color: 'text-amber-400' },
+        4: { label: '강한 압박 면접', color: 'text-orange-500' },
+        5: { label: '극한 압박 · 탈락 위기', color: 'text-rose-500' }
+      };
+      return map[level] || map[2];
+    }
+
+    const PROVIDER_CONFIG = {
+      gemini: {
+        name: 'Google Gemini',
+        keyLabel: 'Gemini API Key',
+        placeholder: 'AIzaSy...',
+        linkUrl: 'https://aistudio.google.com/apikey',
+        linkText: 'Google AI Studio에서 키 발급',
+        storageKey: 'gemini_api_key',
+        modelStorageKey: 'gemini_model',
+        models: [
+          { value: 'gemini-3.5-flash-lite', label: 'gemini-3.5-flash-lite (빠른 응답 · 무료 티어 지원)' },
+          { value: 'gemini-3.5-flash', label: 'gemini-3.5-flash (표준)' },
+          { value: 'gemini-3.5-pro', label: 'gemini-3.5-pro (상위 · 정밀 추론)' },
+          { value: '__custom__', label: '직접 입력 (최신/상위 모델)' }
+        ]
+      },
+      openai: {
+        name: 'OpenAI (GPT)',
+        keyLabel: 'OpenAI API Key',
+        placeholder: 'sk-...',
+        linkUrl: 'https://platform.openai.com/api-keys',
+        linkText: 'OpenAI Platform에서 키 발급',
+        storageKey: 'openai_api_key',
+        modelStorageKey: 'openai_model',
+        models: [
+          { value: 'gpt-4.1', label: 'gpt-4.1 (상위 플래그십)' },
+          { value: 'o4-mini', label: 'o4-mini (추론 특화)' },
+          { value: 'gpt-4o', label: 'gpt-4o (범용)' },
+          { value: 'gpt-4.1-mini', label: 'gpt-4.1-mini (빠른 응답)' },
+          { value: '__custom__', label: '직접 입력 (예: o3, gpt-4.5-preview)' }
+        ]
+      }
+    };
+
+    function getActiveApiKey() {
+      return state.apiKeys[state.provider] || '';
+    }
+    function getActiveModel() {
+      return state.models[state.provider] || PROVIDER_CONFIG[state.provider].models[0].value;
+    }
+
+    // Update API Key Badge
+    function updateApiKeyUI() {
+      const key = getActiveApiKey();
+      const model = getActiveModel();
+      if (key) {
+        el.apiKeyStatusBadge.textContent = `${state.provider === 'openai' ? 'GPT' : 'Gemini'} · ${model}`;
+        el.apiKeyStatusBadge.className = 'text-[11px] px-2.5 py-1 rounded-md bg-emerald-950/60 text-emerald-400 border border-emerald-800/60';
+      } else {
+        el.apiKeyStatusBadge.textContent = '키 미설정';
+        el.apiKeyStatusBadge.className = 'text-[11px] px-2.5 py-1 rounded-md bg-zinc-900 text-zinc-400 border border-zinc-800';
+      }
+    }
+
+    function getProviderModelOptions(provider) {
+      const base = PROVIDER_CONFIG[provider].models;
+      const fetched = state.fetchedModels[provider];
+      if (!fetched || !fetched.length) return base;
+      return [
+        ...fetched.map(id => ({ value: id, label: id })),
+        { value: '__custom__', label: '직접 입력 (모델 ID)' }
+      ];
+    }
+
+    function setModalProvider(provider) {
+      state.modalProvider = provider;
+      const cfg = PROVIDER_CONFIG[provider];
+      const options = getProviderModelOptions(provider);
+      const activeBtnCls = 'py-1.5 rounded-md text-xs font-medium bg-zinc-800 text-zinc-100 transition';
+      const idleBtnCls = 'py-1.5 rounded-md text-xs font-medium text-zinc-400 hover:text-zinc-200 transition';
+      el.providerGeminiBtn.className = provider === 'gemini' ? activeBtnCls : idleBtnCls;
+      el.providerOpenaiBtn.className = provider === 'openai' ? activeBtnCls : idleBtnCls;
+
+      el.apiKeyLabel.textContent = cfg.keyLabel;
+      el.apiKeyInput.placeholder = cfg.placeholder;
+      el.apiKeyInput.value = state.apiKeys[provider] || '';
+      el.providerSavedHint.textContent = state.apiKeys[provider] ? '저장됨' : '미등록';
+      el.providerSavedHint.className = state.apiKeys[provider] ? 'text-[11px] text-emerald-400' : 'text-[11px] text-zinc-500';
+      el.providerKeyLink.href = cfg.linkUrl;
+      el.providerKeyLink.textContent = cfg.linkText;
+
+      el.modelSelect.innerHTML = options
+        .map(m => `<option value="${escapeHtml(m.value)}">${escapeHtml(m.label)}</option>`)
+        .join('');
+
+      const savedModel = state.models[provider] || options[0].value;
+      const hasPreset = options.some(m => m.value === savedModel && m.value !== '__custom__');
+      if (hasPreset) {
+        el.modelSelect.value = savedModel;
+        el.customModelBox.classList.add('hidden');
+        el.customModelInput.value = '';
+      } else {
+        el.modelSelect.value = '__custom__';
+        el.customModelBox.classList.remove('hidden');
+        el.customModelInput.value = savedModel;
+      }
+    }
+
+    async function fetchAvailableModels(provider, key, silent = false) {
+      if (!key) {
+        if (!silent) alert('먼저 API 키를 입력해 주세요.');
+        return [];
+      }
+      const origText = el.refreshModelsBtn.textContent;
+      el.refreshModelsBtn.disabled = true;
+      el.refreshModelsBtn.textContent = '불러오는 중...';
+      try {
+        let ids = [];
+        if (provider === 'gemini') {
+          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(key)}`);
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const data = await res.json();
+          ids = (data.models || [])
+            .filter(m => (m.supportedGenerationMethods || []).includes('generateContent'))
+            .map(m => m.name.replace(/^models\//, ''))
+            .filter(id => !/embedding|imagen|veo|aqa|tts/i.test(id))
+            .sort((a, b) => b.localeCompare(a, undefined, { numeric: true }));
+        } else {
+          const res = await fetch('https://api.openai.com/v1/models', {
+            headers: { 'Authorization': `Bearer ${key}` }
+          });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const data = await res.json();
+          ids = (data.data || [])
+            .map(m => m.id)
+            .filter(id => /^(gpt-|o\d|chatgpt)/i.test(id) && !/embedding|tts|whisper|dall-e|moderation|audio|realtime|transcribe|image/i.test(id))
+            .sort((a, b) => b.localeCompare(a, undefined, { numeric: true }));
+        }
+        if (ids.length) {
+          state.fetchedModels[provider] = ids;
+          const isEditingCustom = el.modelSelect.value === '__custom__' && Boolean(el.customModelInput.value.trim());
+          const typedKey = el.apiKeyInput.value.trim();
+          const hasUnsavedKeyEdit = Boolean(typedKey) && typedKey !== (state.apiKeys[provider] || '') && typedKey !== key;
+          if (state.modalProvider === provider && !isEditingCustom && !hasUnsavedKeyEdit) {
+            setModalProvider(provider);
+            if (typedKey) el.apiKeyInput.value = typedKey;
+          }
+        }
+        return ids;
+      } catch (err) {
+        if (!silent) alert('모델 목록을 불러오지 못했습니다: ' + err.message);
+        return [];
+      } finally {
+        el.refreshModelsBtn.disabled = false;
+        el.refreshModelsBtn.textContent = origText;
+      }
+    }
+
+    // Settings Modal Handlers
+    el.openSettingsBtn.addEventListener('click', () => {
+      el.apiTestResult.classList.add('hidden');
+      el.apiKeyInput.type = 'password';
+      el.toggleKeyVisibilityBtn.textContent = '보기';
+      setModalProvider(state.provider);
+      el.settingsModal.classList.remove('hidden');
+      if (state.apiKeys[state.provider] && !state.fetchedModels[state.provider]) {
+        fetchAvailableModels(state.provider, state.apiKeys[state.provider], true);
+      }
+    });
+    el.refreshModelsBtn.addEventListener('click', () => {
+      const key = el.apiKeyInput.value.trim() || state.apiKeys[state.modalProvider];
+      fetchAvailableModels(state.modalProvider, key, false);
+    });
+    el.providerGeminiBtn.addEventListener('click', () => {
+      el.apiTestResult.classList.add('hidden');
+      setModalProvider('gemini');
+    });
+    el.providerOpenaiBtn.addEventListener('click', () => {
+      el.apiTestResult.classList.add('hidden');
+      setModalProvider('openai');
+    });
+    el.toggleKeyVisibilityBtn.addEventListener('click', () => {
+      const isHidden = el.apiKeyInput.type === 'password';
+      el.apiKeyInput.type = isHidden ? 'text' : 'password';
+      el.toggleKeyVisibilityBtn.textContent = isHidden ? '숨기기' : '보기';
+    });
+    el.apiKeyInput.addEventListener('input', () => {
+      const val = el.apiKeyInput.value.trim();
+      el.apiTestResult.classList.add('hidden');
+      if (val.startsWith('AIza') && state.modalProvider !== 'gemini') {
+        setModalProvider('gemini');
+        el.apiKeyInput.value = val;
+      } else if (val.startsWith('sk-') && state.modalProvider !== 'openai') {
+        setModalProvider('openai');
+        el.apiKeyInput.value = val;
+      }
+      if (!val) {
+        el.providerSavedHint.textContent = '미등록';
+        el.providerSavedHint.className = 'text-[11px] text-zinc-500';
+      } else if (val === state.apiKeys[state.modalProvider]) {
+        el.providerSavedHint.textContent = '저장됨';
+        el.providerSavedHint.className = 'text-[11px] text-emerald-400';
+      } else {
+        el.providerSavedHint.textContent = '입력됨 (저장 버튼을 누르세요)';
+        el.providerSavedHint.className = 'text-[11px] text-amber-400';
+      }
+    });
+    el.apiKeyInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') el.saveSettingsBtn.click();
+    });
+    el.testApiKeyBtn.addEventListener('click', async () => {
+      const provider = state.modalProvider;
+      const cfg = PROVIDER_CONFIG[provider];
+      const key = el.apiKeyInput.value.trim();
+      let model = el.modelSelect.value === '__custom__'
+        ? el.customModelInput.value.trim()
+        : el.modelSelect.value;
+      if (!model) {
+        model = cfg.models[0].value;
+        el.modelSelect.value = model;
+        el.customModelBox.classList.add('hidden');
+      }
+
+      if (!key) {
+        el.apiTestResult.textContent = `${cfg.keyLabel}를 먼저 입력해 주세요.`;
+        el.apiTestResult.className = 'text-xs px-3 py-2 rounded-lg border bg-rose-950/40 border-rose-800/60 text-rose-300';
+        el.apiTestResult.classList.remove('hidden');
+        return;
+      }
+      el.testApiKeyBtn.disabled = true;
+      el.testApiKeyBtn.textContent = '테스트 중...';
+      el.apiTestResult.classList.add('hidden');
+
+      try {
+        if (provider === 'openai') {
+          const res = await fetch('https://api.openai.com/v1/models', {
+            headers: { 'Authorization': `Bearer ${key}` }
+          });
+          if (!res.ok) {
+            const err = await res.json().catch(() => ({}));
+            throw new Error(err.error?.message || `HTTP ${res.status}`);
+          }
+        } else {
+          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}?key=${encodeURIComponent(key)}`);
+          if (!res.ok) {
+            const err = await res.json().catch(() => ({}));
+            throw new Error(err.error?.message || `HTTP ${res.status}`);
+          }
+        }
+        // Auto-save on successful verification
+        state.provider = provider;
+        state.apiKeys[provider] = key;
+        state.models[provider] = model;
+        localStorage.setItem('api_provider', provider);
+        localStorage.setItem(cfg.storageKey, key);
+        localStorage.setItem(cfg.modelStorageKey, model);
+        updateApiKeyUI();
+        el.providerSavedHint.textContent = '저장됨';
+        el.providerSavedHint.className = 'text-[11px] text-emerald-400';
+        el.apiTestResult.textContent = `연결 성공 (${cfg.name} · ${model}) — 최신 모델 목록을 불러왔습니다.`;
+        el.apiTestResult.className = 'text-xs px-3 py-2 rounded-lg border bg-emerald-950/40 border-emerald-800/60 text-emerald-300';
+        fetchAvailableModels(provider, key, true);
+      } catch (err) {
+        el.apiTestResult.textContent = `연결 실패: ${err.message}`;
+        el.apiTestResult.className = 'text-xs px-3 py-2 rounded-lg border bg-rose-950/40 border-rose-800/60 text-rose-300';
+      } finally {
+        el.apiTestResult.classList.remove('hidden');
+        el.testApiKeyBtn.disabled = false;
+        el.testApiKeyBtn.textContent = '연결 테스트';
+      }
+    });
+    el.modelSelect.addEventListener('change', () => {
+      const isCustom = el.modelSelect.value === '__custom__';
+      el.customModelBox.classList.toggle('hidden', !isCustom);
+      if (isCustom) el.customModelInput.focus();
+    });
+    el.closeSettingsBtn.addEventListener('click', () => el.settingsModal.classList.add('hidden'));
+    el.saveSettingsBtn.addEventListener('click', () => {
+      const provider = state.modalProvider;
+      const cfg = PROVIDER_CONFIG[provider];
+      const key = el.apiKeyInput.value.trim();
+      let model = el.modelSelect.value === '__custom__'
+        ? el.customModelInput.value.trim()
+        : el.modelSelect.value;
+      if (!model) {
+        model = cfg.models[0].value;
+        el.modelSelect.value = model;
+        el.customModelBox.classList.add('hidden');
+      }
+
+      if (!key) {
+        alert(`${cfg.keyLabel}를 입력해 주세요.`);
+        return;
+      }
+      if (!model) {
+        alert('사용할 모델 ID를 입력해 주세요.');
+        return;
+      }
+
+      state.provider = provider;
+      state.apiKeys[provider] = key;
+      state.models[provider] = model;
+      localStorage.setItem('api_provider', provider);
+      localStorage.setItem(cfg.storageKey, key);
+      localStorage.setItem(cfg.modelStorageKey, model);
+      updateApiKeyUI();
+      el.settingsModal.classList.add('hidden');
+    });
+    el.deleteApiKeyBtn.addEventListener('click', () => {
+      const provider = state.modalProvider;
+      const cfg = PROVIDER_CONFIG[provider];
+      state.apiKeys[provider] = '';
+      localStorage.removeItem(cfg.storageKey);
+      el.apiKeyInput.value = '';
+      setModalProvider(provider);
+      updateApiKeyUI();
+    });
+
+    // Character Counter & Limit Warning
+    function updateCharCount() {
+      const len = el.referenceMaterial.value.length;
+      el.charCountText.textContent = `${len.toLocaleString()}자`;
+      el.charLimitWarning.classList.toggle('hidden', len <= 6000);
+    }
+    el.referenceMaterial.addEventListener('input', updateCharCount);
+
+    // File & Folder Upload + Multi-PDF Extraction
+    el.selectFilesBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      el.fileInput.click();
+    });
+    el.selectFolderBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      el.folderInput.click();
+    });
+    el.dropZone.addEventListener('click', () => el.fileInput.click());
+    el.dropZone.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      el.dropZone.classList.add('border-zinc-400', 'bg-zinc-900/70');
+    });
+    el.dropZone.addEventListener('dragleave', () => {
+      el.dropZone.classList.remove('border-zinc-400', 'bg-zinc-900/70');
+    });
+    el.dropZone.addEventListener('drop', async (e) => {
+      e.preventDefault();
+      el.dropZone.classList.remove('border-zinc-400', 'bg-zinc-900/70');
+      const entries = await collectDroppedFiles(e.dataTransfer);
+      if (entries.length) {
+        await handleFiles(entries);
+      }
+    });
+    el.fileInput.addEventListener('change', async (e) => {
+      if (e.target.files && e.target.files.length) {
+        const entries = Array.from(e.target.files).map(f => ({ file: f, path: f.webkitRelativePath || f.name }));
+        await handleFiles(entries);
+        e.target.value = '';
+      }
+    });
+    el.folderInput.addEventListener('change', async (e) => {
+      if (e.target.files && e.target.files.length) {
+        const entries = Array.from(e.target.files).map(f => ({ file: f, path: f.webkitRelativePath || f.name }));
+        await handleFiles(entries);
+        e.target.value = '';
+      }
+    });
+
+    el.clearFileBtn.addEventListener('click', () => {
+      el.fileInput.value = '';
+      el.folderInput.value = '';
+      el.referenceMaterial.value = '';
+      state.pdfDoc = null;
+      state.pdfFileName = '';
+      state.loadedFiles = [];
+      el.fileBadgeBox.classList.add('hidden');
+      el.autoDetectBadge.classList.add('hidden');
+      el.pdfRangeBox.classList.add('hidden');
+      el.loadedFilesList.innerHTML = '';
+      updateCharCount();
+    });
+
+    function readEntryFiles(entry, prefix = '') {
+      return new Promise((resolve) => {
+        if (entry.isFile) {
+          entry.file(
+            (file) => resolve([{ file, path: prefix ? `${prefix}/${file.name}` : file.name }]),
+            () => resolve([])
+          );
+        } else if (entry.isDirectory) {
+          const reader = entry.createReader();
+          const allEntries = [];
+          const readBatch = () => {
+            reader.readEntries(async (batch) => {
+              if (!batch.length) {
+                const nested = await Promise.all(
+                  allEntries.map(child => readEntryFiles(child, prefix ? `${prefix}/${entry.name}` : entry.name))
+                );
+                resolve(nested.flat());
+                return;
+              }
+              allEntries.push(...batch);
+              readBatch();
+            }, () => resolve([]));
+          };
+          readBatch();
+        } else {
+          resolve([]);
+        }
+      });
+    }
+
+    async function collectDroppedFiles(dataTransfer) {
+      const items = dataTransfer?.items;
+      if (items && items.length && typeof items[0].webkitGetAsEntry === 'function') {
+        const entries = Array.from(items).map(item => item.webkitGetAsEntry()).filter(Boolean);
+        const nested = await Promise.all(entries.map(entry => readEntryFiles(entry)));
+        return nested.flat();
+      }
+      return Array.from(dataTransfer?.files || []).map(f => ({ file: f, path: f.name }));
+    }
+
+    async function extractPdfDocText(pdf, startPage, endPage, label) {
+      const totalPages = pdf.numPages;
+      const start = Math.max(1, Math.min(totalPages, startPage));
+      const end = Math.max(start, Math.min(totalPages, endPage));
+
+      let fullText = '';
+      const span = end - start + 1;
+      for (let pageNum = start; pageNum <= end; pageNum++) {
+        const done = pageNum - start + 1;
+        const percent = Math.round((done / span) * 100);
+        el.pdfProgressText.textContent = `${label} (${pageNum} / ${end} 페이지)`;
+        el.pdfProgressPercent.textContent = `${percent}%`;
+        el.pdfProgressBar.style.width = `${percent}%`;
+
+        const page = await pdf.getPage(pageNum);
+        const content = await page.getTextContent();
+        const pageText = content.items.map(item => item.str).join(' ');
+        fullText += `\n[Page ${pageNum}]\n${pageText}\n`;
+      }
+      return { text: fullText.trim(), start, end, totalPages };
+    }
+
+    function detectMaterialFormat(text) {
+      const t = text || '';
+      if (!t.trim()) {
+        el.autoDetectBadge.classList.add('hidden');
+        return;
+      }
+      let badgeText = '';
+      if (/[①②③④]|\(1\)[\s\S]{1,120}\(2\)[\s\S]{1,120}\(3\)|^\s*A\.\s+[\s\S]{1,120}B\.\s+/m.test(t)) {
+        el.interviewModeSelect.value = 'exam';
+        el.questionFormatSelect.value = 'mcq';
+        badgeText = '자동 인식: 객관식 문제지 → 시험 대비 · 4지선다';
+      } else if (/\(O\s*\/\s*X\)|O,\s*X|참\s*\/\s*거짓|\bO\s*\/\s*X\b/i.test(t)) {
+        el.interviewModeSelect.value = 'exam';
+        el.questionFormatSelect.value = 'ox';
+        badgeText = '자동 인식: O/X 문제 → 시험 대비 · O/X 퀴즈';
+      } else if (/\(\s*_{2,}\s*\)|\[\s*_{2,}\s*\]|_{4,}|빈칸/i.test(t)) {
+        el.interviewModeSelect.value = 'exam';
+        el.questionFormatSelect.value = 'blank';
+        badgeText = '자동 인식: 빈칸 학습지 → 시험 대비 · 빈칸 채우기';
+      } else if (/(^|\n)\s*(function\s+\w+|const\s+\w+\s*=|def\s+\w+|class\s+\w+|public\s+class|import\s+\w+|SELECT\s+.+\s+FROM)/i.test(t)) {
+        el.interviewModeSelect.value = 'code';
+        el.questionFormatSelect.value = 'essay';
+        badgeText = '자동 인식: 코드 · 기술 문서 → 코드 리뷰';
+      } else {
+        badgeText = '자동 인식: 개념 · 이론 자료 → 서술 · 구술형';
+      }
+      el.autoDetectBadge.textContent = badgeText;
+      el.autoDetectBadge.classList.remove('hidden');
+    }
+
+    function syncLoadedFilesUI() {
+      if (!state.loadedFiles.length) {
+        state.pdfDoc = null;
+        state.pdfFileName = '';
+        el.fileBadgeBox.classList.add('hidden');
+        el.autoDetectBadge.classList.add('hidden');
+        el.pdfRangeBox.classList.add('hidden');
+        el.loadedFilesList.innerHTML = '';
+        el.referenceMaterial.value = '';
+        updateCharCount();
+        return;
+      }
+
+      const merged = state.loadedFiles.length === 1
+        ? state.loadedFiles[0].text
+        : state.loadedFiles.map(f => `=== ${f.path} ===\n${f.text}`).join('\n\n');
+
+      el.referenceMaterial.value = merged;
+      updateCharCount();
+      detectMaterialFormat(merged);
+
+      const totalChars = merged.length;
+      el.fileInfoText.textContent = state.loadedFiles.length === 1
+        ? `${state.loadedFiles[0].path} · ${totalChars.toLocaleString()}자`
+        : `총 ${state.loadedFiles.length}개 파일 · ${totalChars.toLocaleString()}자`;
+
+      el.loadedFilesList.innerHTML = state.loadedFiles.map((f, idx) => `
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#0b0d11] border border-zinc-800 text-[11px] text-zinc-300">
+          <span class="truncate max-w-[200px]" title="${escapeHtml(f.path)}">${escapeHtml(f.path)}</span>
+          <span class="text-zinc-500">${f.pages ? `${f.pages}p` : `${f.text.length.toLocaleString()}자`}</span>
+          <button type="button" data-remove-idx="${idx}" class="remove-file-btn text-zinc-500 hover:text-rose-400 ml-0.5" title="제거">✕</button>
+        </span>
+      `).join('');
+
+      el.loadedFilesList.querySelectorAll('.remove-file-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = parseInt(btn.dataset.removeIdx, 10);
+          state.loadedFiles.splice(idx, 1);
+          syncLoadedFilesUI();
+        });
+      });
+
+      el.fileBadgeBox.classList.remove('hidden');
+
+      // Show page range selector only when a single PDF is loaded
+      if (state.loadedFiles.length === 1 && state.loadedFiles[0].ext === 'pdf' && state.loadedFiles[0].pdfDoc) {
+        const single = state.loadedFiles[0];
+        state.pdfDoc = single.pdfDoc;
+        state.pdfFileName = single.path;
+        el.pdfStartPage.max = single.pages;
+        el.pdfEndPage.max = single.pages;
+        el.pdfStartPage.value = single.startPage || 1;
+        el.pdfEndPage.value = single.endPage || single.pages;
+        el.pdfTotalPageHint.textContent = `(전체 ${single.pages}페이지)`;
+        el.pdfRangeBox.classList.remove('hidden');
+      } else {
+        state.pdfDoc = null;
+        state.pdfFileName = '';
+        el.pdfRangeBox.classList.add('hidden');
+      }
+    }
+
+    el.reExtractPdfBtn.addEventListener('click', async () => {
+      if (state.loadedFiles.length !== 1 || !state.loadedFiles[0].pdfDoc) return;
+      const single = state.loadedFiles[0];
+      const s = parseInt(el.pdfStartPage.value, 10) || 1;
+      const e = parseInt(el.pdfEndPage.value, 10) || single.pages;
+      try {
+        el.pdfProgressBox.classList.remove('hidden');
+        let res = await extractPdfDocText(single.pdfDoc, s, e, single.path);
+        if (res.text.length < 20) {
+          if (getActiveApiKey()) {
+            const ocrText = await ocrScannedPdf(single.pdfDoc, single.path, res.start, res.end, 10);
+            if (ocrText.length >= 20) {
+              res = { ...res, text: ocrText };
+            }
+          } else {
+            alert('스캔본 PDF 구간은 API 설정에서 키를 등록하면 OCR로 추출할 수 있습니다.');
+            return;
+          }
+        }
+        if (res.text.length < 20) {
+          alert('선택한 구간에서 텍스트를 거의 추출하지 못했습니다.');
+          return;
+        }
+        single.text = res.text;
+        single.startPage = res.start;
+        single.endPage = res.end;
+        syncLoadedFilesUI();
+      } catch (err) {
+        alert('PDF 재추출 중 오류가 발생했습니다: ' + err.message);
+      } finally {
+        el.pdfProgressBox.classList.add('hidden');
+      }
+    });
+
+    async function callVisionOCR(base64Data, mimeType) {
+      const key = getActiveApiKey();
+      const model = getActiveModel();
+      if (!key) {
+        throw new Error('스캔본 PDF나 이미지 OCR을 사용하려면 먼저 API 설정에서 키를 등록해 주세요.');
+      }
+      const prompt = '이 이미지(강의 노트, 시험지, 문제 캡처 또는 필기)의 모든 텍스트, 보기 번호(①②③④ 등), O/X, 빈칸(___), 코드, 수식을 빠짐없이 그대로 텍스트로 추출해 주세요.';
+
+      if (state.provider === 'openai') {
+        const res = await fetch('https://api.openai.com/v1/chat/completions', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${key}` },
+          body: JSON.stringify({
+            model: /^o\d/i.test(model) ? 'gpt-4.1' : model,
+            max_tokens: 1500,
+            messages: [{
+              role: 'user',
+              content: [
+                { type: 'text', text: prompt },
+                { type: 'image_url', image_url: { url: `data:${mimeType};base64,${base64Data}` } }
+              ]
+            }]
+          })
+        });
+        if (!res.ok) {
+          const err = await res.json().catch(() => ({}));
+          throw new Error(err.error?.message || `Vision OCR 오류 (${res.status})`);
+        }
+        const data = await res.json();
+        return (data.choices?.[0]?.message?.content || '').trim();
+      }
+
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(key)}`;
+      const ocrGenCfg = { temperature: 0.1, maxOutputTokens: 1500, thinkingConfig: { thinkingBudget: 0 } };
+      let res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{ role: 'user', parts: [{ text: prompt }, { inline_data: { mime_type: mimeType, data: base64Data } }] }],
+          generationConfig: ocrGenCfg
+        })
+      });
+      if (res.status === 400) {
+        delete ocrGenCfg.thinkingConfig;
+        res = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{ role: 'user', parts: [{ text: prompt }, { inline_data: { mime_type: mimeType, data: base64Data } }] }],
+            generationConfig: ocrGenCfg
+          })
+        });
+      }
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({}));
+        throw new Error(err.error?.message || `Vision OCR 오류 (${res.status})`);
+      }
+      const data = await res.json();
+      return (data.candidates?.[0]?.content?.parts?.[0]?.text || '').trim();
+    }
+
+    function fileToBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(String(reader.result).split(',')[1]);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function ocrScannedPdf(pdf, label, startPage = 1, endPage = pdf.numPages, maxPages = 8) {
+      const start = Math.max(1, Math.min(pdf.numPages, startPage));
+      const requestedEnd = Math.max(start, Math.min(pdf.numPages, endPage));
+      const limit = Math.min(requestedEnd, start + maxPages - 1);
+      const totalScan = limit - start + 1;
+      let combined = '';
+      for (let p = start; p <= limit; p++) {
+        const done = p - start + 1;
+        const pct = Math.round((done / totalScan) * 100);
+        el.pdfProgressText.textContent = `${label} · 스캔본 OCR 중 (${p}p / ${limit}p)`;
+        el.pdfProgressPercent.textContent = `${pct}%`;
+        el.pdfProgressBar.style.width = `${pct}%`;
+
+        const page = await pdf.getPage(p);
+        const viewport = page.getViewport({ scale: 1.5 });
+        const canvas = document.createElement('canvas');
+        canvas.width = viewport.width;
+        canvas.height = viewport.height;
+        await page.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
+        const b64 = canvas.toDataURL('image/jpeg', 0.85).split(',')[1];
+        const text = await callVisionOCR(b64, 'image/jpeg');
+        combined += `\n[Page ${p} OCR]\n${text}\n`;
+      }
+      return combined.trim();
+    }
+
+    async function handleFiles(entries) {
+      const imgExts = new Set(['png', 'jpg', 'jpeg', 'webp']);
+      const supported = entries.filter(({ file }) => {
+        const ext = file.name.split('.').pop().toLowerCase();
+        return ext === 'pdf' || ext === 'txt' || ext === 'md' || imgExts.has(ext);
+      });
+
+      if (!supported.length) {
+        alert('지원하는 파일(PDF, TXT, MD, PNG, JPG)을 찾지 못했습니다.');
+        return;
+      }
+
+      const skippedScanPdfs = [];
+      el.pdfProgressBox.classList.remove('hidden');
+
+      try {
+        for (let i = 0; i < supported.length; i++) {
+          const { file, path } = supported[i];
+          const ext = file.name.split('.').pop().toLowerCase();
+          const prefix = supported.length > 1 ? `[${i + 1}/${supported.length}] ` : '';
+
+          if (ext === 'txt' || ext === 'md') {
+            el.pdfProgressText.textContent = `${prefix}${path} 읽는 중...`;
+            el.pdfProgressPercent.textContent = '100%';
+            el.pdfProgressBar.style.width = '100%';
+            const text = (await file.text()).trim();
+            if (text) {
+              const existingIdx = state.loadedFiles.findIndex(f => f.path === path);
+              const item = { name: file.name, path, ext, text, pages: 0, pdfDoc: null };
+              if (existingIdx >= 0) state.loadedFiles[existingIdx] = item;
+              else state.loadedFiles.push(item);
+            }
+            continue;
+          }
+
+          if (imgExts.has(ext)) {
+            el.pdfProgressText.textContent = `${prefix}${path} OCR 인식 중...`;
+            el.pdfProgressPercent.textContent = '50%';
+            el.pdfProgressBar.style.width = '50%';
+            const b64 = await fileToBase64(file);
+            const mime = file.type || (ext === 'png' ? 'image/png' : 'image/jpeg');
+            const text = await callVisionOCR(b64, mime);
+            if (text) {
+              const existingIdx = state.loadedFiles.findIndex(f => f.path === path);
+              const item = { name: file.name, path, ext, text, pages: 0, pdfDoc: null };
+              if (existingIdx >= 0) state.loadedFiles[existingIdx] = item;
+              else state.loadedFiles.push(item);
+            }
+            continue;
+          }
+
+          if (ext === 'pdf') {
+            el.pdfProgressText.textContent = `${prefix}${path} 여는 중...`;
+            el.pdfProgressPercent.textContent = '0%';
+            el.pdfProgressBar.style.width = '0%';
+            const arrayBuffer = await file.arrayBuffer();
+            const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+            let res = await extractPdfDocText(pdf, 1, pdf.numPages, `${prefix}${path}`);
+            if (res.text.length < 20) {
+              if (getActiveApiKey()) {
+                const ocrText = await ocrScannedPdf(pdf, `${prefix}${path}`, 1, pdf.numPages, 8);
+                if (ocrText.length >= 20) {
+                  res = { ...res, text: ocrText, end: Math.min(pdf.numPages, 8) };
+                } else {
+                  skippedScanPdfs.push(path);
+                  continue;
+                }
+              } else {
+                skippedScanPdfs.push(path);
+                continue;
+              }
+            }
+            const existingIdx = state.loadedFiles.findIndex(f => f.path === path);
+            const item = {
+              name: file.name,
+              path,
+              ext: 'pdf',
+              text: res.text,
+              pages: res.totalPages,
+              startPage: res.start,
+              endPage: res.end,
+              pdfDoc: pdf
+            };
+            if (existingIdx >= 0) state.loadedFiles[existingIdx] = item;
+            else state.loadedFiles.push(item);
+          }
+        }
+      } catch (err) {
+        alert('파일 분석 중 오류가 발생했습니다: ' + err.message);
+      } finally {
+        el.pdfProgressBox.classList.add('hidden');
+      }
+
+      if (skippedScanPdfs.length) {
+        alert(`텍스트를 추출할 수 없는 스캔본 PDF를 제외했습니다 (API 키를 등록하면 자동 OCR이 동작합니다):\n- ${skippedScanPdfs.join('\n- ')}`);
+      }
+      syncLoadedFilesUI();
+    }
+
+    // Timer Functions
+    function playTimeoutBeep() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const now = ctx.currentTime;
+        [660, 520].forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + i * 0.12);
+          gain.gain.setValueAtTime(0.08, now + i * 0.12);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.12 + 0.1);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + i * 0.12);
+          osc.stop(now + i * 0.12 + 0.11);
+        });
+      } catch (_) {}
+    }
+
+    function resetTimerUI() {
+      state.timerStart = null;
+      state.elapsedSeconds = 0;
+      state.beepedForCurrent = false;
+      el.timerDisplay.textContent = '00.0초';
+      el.timerWarningTag.classList.add('hidden');
+      el.timerCard.classList.remove('border-rose-500/70');
+      el.timerDisplay.className = 'text-lg font-bold text-emerald-400 tabular-nums';
+    }
+
+    function startTimer() {
+      stopTimer();
+      resetTimerUI();
+      state.timerStart = Date.now();
+      const limit = state.timeLimitSeconds;
+      const warnAt = limit > 0 ? Math.round(limit * 0.75) : 0;
+
+      state.timerInterval = setInterval(() => {
+        state.elapsedSeconds = (Date.now() - state.timerStart) / 1000;
+        el.timerDisplay.textContent = `${state.elapsedSeconds.toFixed(1)}초`;
+
+        if (limit > 0 && state.elapsedSeconds > limit) {
+          el.timerDisplay.className = 'text-lg font-bold text-rose-400 tabular-nums';
+          el.timerWarningTag.classList.remove('hidden');
+          el.timerCard.classList.add('border-rose-500/70');
+          if (state.enableBeep && !state.beepedForCurrent) {
+            state.beepedForCurrent = true;
+            playTimeoutBeep();
+          }
+        } else if (limit > 0 && state.elapsedSeconds > warnAt) {
+          el.timerDisplay.className = 'text-lg font-bold text-amber-400 tabular-nums';
+        }
+      }, 100);
+    }
+
+    function stopThinkTimer() {
+      if (state.thinkInterval) {
+        clearInterval(state.thinkInterval);
+        state.thinkInterval = null;
+      }
+      el.thinkTimeBanner.classList.add('hidden');
+    }
+
+    function beginQuestionPhase() {
+      stopTimer();
+      stopThinkTimer();
+      speakQuestion(state.currentQuestion);
+
+      const activateAnswer = () => {
+        stopThinkTimer();
+        el.userAnswerInput.disabled = false;
+        el.submitAnswerBtn.disabled = false;
+        el.nextTopicBtn.disabled = false;
+        el.hintBtn.disabled = false;
+        el.easierQuestionBtn.disabled = false;
+        el.userAnswerInput.focus();
+        startTimer();
+      };
+
+      if (state.thinkTimeSeconds > 0) {
+        let left = state.thinkTimeSeconds;
+        el.userAnswerInput.disabled = true;
+        el.submitAnswerBtn.disabled = true;
+        el.thinkTimeBanner.classList.remove('hidden');
+        el.thinkTimeText.textContent = `생각 시간: ${left}초`;
+        el.skipThinkBtn.onclick = activateAnswer;
+        state.thinkInterval = setInterval(() => {
+          left -= 1;
+          if (left <= 0) {
+            activateAnswer();
+          } else {
+            el.thinkTimeText.textContent = `생각 시간: ${left}초`;
+          }
+        }, 1000);
+      } else {
+        activateAnswer();
+      }
+    }
+
+    function stopTimer() {
+      stopThinkTimer();
+      if (state.timerInterval) {
+        clearInterval(state.timerInterval);
+        state.timerInterval = null;
+      }
+    }
+
+    // Update Pressure UI
+    function updatePressureUI() {
+      const meta = getPressureMeta(state.pressureLevel);
+      el.pressureLevelDisplay.textContent = `Lv.${state.pressureLevel}`;
+      el.pressureLevelDisplay.className = `text-xl font-extrabold ${meta.color}`;
+      el.pressureToneBadge.textContent = meta.label;
+    }
+
+    // Convert Gemini-style schema to OpenAI strict JSON schema
+    function toOpenAISchema(node) {
+      if (!node || typeof node !== 'object') return node;
+      const typeMap = { OBJECT: 'object', ARRAY: 'array', STRING: 'string', INTEGER: 'integer', NUMBER: 'number', BOOLEAN: 'boolean' };
+      const out = { ...node };
+      if (out.type && typeMap[out.type]) out.type = typeMap[out.type];
+      if (out.type === 'object') {
+        out.additionalProperties = false;
+        if (out.properties) {
+          const props = {};
+          for (const [k, v] of Object.entries(out.properties)) {
+            props[k] = toOpenAISchema(v);
+          }
+          out.properties = props;
+        }
+      }
+      if (out.type === 'array' && out.items) {
+        out.items = toOpenAISchema(out.items);
+      }
+      return out;
+    }
+
+    function formatApiError(status, rawMsg, model) {
+      if (status === 503 || /high demand|overloaded|unavailable/i.test(rawMsg || '')) {
+        return `선택하신 모델(${model}) 서버에 현재 요청이 일시적으로 몰려 있습니다(503).\n잠시 후 다시 시도하시거나, 'API 설정'에서 다른 모델(예: gemini-3.5-flash-lite)로 바꿔서 진행해 주세요.`;
+      }
+      if (status === 429 || /quota|rate[- ]?limit|limit:\s*0/i.test(rawMsg || '')) {
+        return `선택하신 모델(${model})의 사용 한도를 초과했거나, 현재 API 키(무료 티어)에서는 지원되지 않는 모델입니다.\n\n[해결 방법]\n1. 우측 상단 'API 설정'에서 Flash 계열 등 무료 티어가 지원되는 다른 모델로 변경해 보세요.\n2. 또는 Google AI Studio / OpenAI에서 결제(Billing)를 등록하면 상위 모델도 바로 사용할 수 있습니다.\n\n(원본 오류: ${(rawMsg || '').slice(0, 160)})`;
+      }
+      return rawMsg || `API 오류 (${status})`;
+    }
+
+    // Unified LLM API Call (Gemini & OpenAI)
+    async function callGemini(promptText, schema, maxOutputTokens = 900) {
+      const key = getActiveApiKey();
+      const model = getActiveModel();
+      if (!key) {
+        setModalProvider(state.provider);
+        el.settingsModal.classList.remove('hidden');
+        throw new Error('먼저 우측 상단의 API 설정에서 키를 등록해 주세요.');
+      }
+
+      if (state.provider === 'openai') {
+        const payload = {
+          model,
+          messages: [{ role: 'user', content: promptText }],
+          response_format: {
+            type: 'json_schema',
+            json_schema: {
+              name: 'interview_response',
+              strict: true,
+              schema: toOpenAISchema(schema)
+            }
+          }
+        };
+        if (!/^o\d/i.test(model)) {
+          payload.temperature = 0.3;
+        }
+
+        const res = await fetch('https://api.openai.com/v1/chat/completions', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${key}`
+          },
+          body: JSON.stringify(payload)
+        });
+
+        if (!res.ok) {
+          const errData = await res.json().catch(() => ({}));
+          throw new Error(formatApiError(res.status, errData.error?.message, model));
+        }
+        const data = await res.json();
+        const rawText = data.choices?.[0]?.message?.content;
+        if (!rawText) throw new Error('응답을 불러오지 못했습니다.');
+        return JSON.parse(rawText);
+      }
+
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(key)}`;
+      const genCfg = {
+        temperature: 0.3,
+        maxOutputTokens,
+        responseMimeType: 'application/json',
+        responseSchema: schema
+      };
+      // Minimize internal thinking time on 2.5/3/3.5/4 models for fast interactive response
+      if (/2\.5|3\.|4\.|gemini-3|gemini-4/i.test(model)) {
+        genCfg.thinkingConfig = { thinkingBudget: /pro|neon|ultra/i.test(model) ? 128 : 0 };
+      }
+
+      let res;
+      for (let attempt = 0; attempt < 2; attempt++) {
+        res = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: promptText }] }], generationConfig: genCfg })
+        });
+        if (res.status === 400 && genCfg.thinkingConfig) {
+          delete genCfg.thinkingConfig;
+          continue;
+        }
+        if (res.status !== 503 || attempt === 1) break;
+        await new Promise(r => setTimeout(r, 1200));
+      }
+
+      if (!res.ok) {
+        const errData = await res.json().catch(() => ({}));
+        throw new Error(formatApiError(res.status, errData.error?.message, model));
+      }
+
+      const data = await res.json();
+      const rawText = data.candidates?.[0]?.content?.parts?.[0]?.text;
+      if (!rawText) throw new Error('응답을 불러오지 못했습니다.');
+      try {
+        return JSON.parse(rawText);
+      } catch (parseErr) {
+        if (data.candidates?.[0]?.finishReason === 'MAX_TOKENS') {
+          throw new Error('응답 길이가 토큰 상한을 초과해 잘렸습니다. 다시 시도해 주세요.');
+        }
+        throw new Error('AI 응답 JSON 해석에 실패했습니다. 잠시 후 다시 시도해 주세요.');
+      }
+    }
+
+    function getCurrentPanelRole() {
+      const roles = ['이론 교수', '실무 시니어', '압박 검증관'];
+      return roles[(Math.max(1, state.questionCount) - 1) % roles.length];
+    }
+
+    function buildUserContextPromptBlock() {
+      const base = state.userContext
+        ? `[응시자/지원자 배경 및 상황]\n${state.userContext}\n\n[상황 해석 지침]\n- 위 내용은 사용자가 구어체나 두루뭉실한 표현으로 적었을 수 있습니다. 문맥에서 응시자의 수준(전공/비전공, 학년/연차 등), 평가 목적(전공 구술시험, 신입/경력 기술면접, 대학원 면접 등), 기대하는 난이도와 관점을 스스로 추론해 반영하세요.`
+        : `[응시자/지원자 배경 및 상황]\n별도 입력 없음 (일반적인 대학 전공 구술시험 또는 기술 면접 기준으로 진행하세요.)`;
+
+      const extras = [];
+      if (state.selectedTopics.length) {
+        extras.push(`[집중 출제 단원/주제]\n${state.selectedTopics.join(', ')} (가능하면 이 주제들을 중심으로 질문하세요.)`);
+      }
+      if (state.interviewMode === 'panel') {
+        extras.push(`[다중 면접관 패널 모드]\n현재 질문자 역할: "${getCurrentPanelRole()}". 이 역할의 관점(이론 원리 / 실무 적용 / 예외·트레이드오프 압박)에 맞춰 질문하고 평가하세요.`);
+      } else if (state.interviewMode === 'code') {
+        extras.push(`[코드 · 이력서 리뷰 모드]\n참고 자료를 프로젝트 코드·아키텍처·이력서로 간주하고, "왜 이 구조/기술을 선택했는지", "병목이나 예외 상황 처리", "대안 기술과의 트레이드오프"를 집중적으로 물어보세요.`);
+      } else if (state.interviewMode === 'exam') {
+        extras.push(`[시험 대비 모드]\n면접 압박보다는 중간·기말고사, 자격증, 전공 시험의 핵심 개념·정의·원리·비교·예외를 정확히 암기하고 이해했는지 확인하는 출제자 관점으로 질문하고 친절하면서도 정확하게 채점하세요.`);
+      }
+
+      if (state.questionFormat === 'mcq') {
+        extras.push(`[출제 형식: 객관식 4지선다]\n- 질문 텍스트에는 보기 번호를 쓰지 말고 문제만 작성하세요.\n- 반드시 choices 배열에 4개의 선택지("1. ...", "2. ...", "3. ...", "4. ...")를 담아 반환하세요.`);
+      } else if (state.questionFormat === 'ox') {
+        extras.push(`[출제 형식: O/X 퀴즈]\n- 참(O) 또는 거짓(X)으로 판별할 수 있는 명확한 진술 1문장을 출제하세요. (choices는 빈 배열 []로 반환)`);
+      } else if (state.questionFormat === 'blank') {
+        extras.push(`[출제 형식: 빈칸 채우기]\n- 핵심 용어나 개념이 들어갈 자리에 "[ ____ ]" 빈칸을 넣은 문장/정의 문제를 출제하세요. (choices는 빈 배열 []로 반환)`);
+      } else {
+        extras.push(`[출제 형식: 구술 · 서술형]\n- choices는 빈 배열 []로 반환하세요.`);
+      }
+
+      if (state.difficulty === 'easy') {
+        extras.push(`[난이도: 쉬움]\n- 꼬거나 함정을 파지 말고 기초 개념과 직관적인 이해를 묻는 쉬운 질문(1~2문장)으로 출제하세요.\n- 응시자가 쉬운 말이나 간단한 비유로 답해도 핵심 뜻이 맞으면 후하게 평가하세요.`);
+      } else if (state.difficulty === 'hard') {
+        extras.push(`[난이도: 어려움]\n- 예외 상황, 내부 동작 원리, 트레이드오프까지 깊게 파고드는 고난도 질문을 출제하세요.`);
+      } else {
+        extras.push(`[난이도: 보통]\n- 기본 개념과 원리를 균형 있게 확인하는 표준 난이도로 출제하세요.`);
+      }
+
+      if (state.interviewLang === 'en') {
+        extras.push(`[진행 언어: English]\n질문(first_question / next_question), 선택지(choices), 피드백(critique), 구조 피드백(structure_feedback), 모범 답안(model_answer), 예상 질문(study_items)을 모두 자연스러운 실전 영어로 작성하세요.`);
+      }
+      return [base, ...extras].join('\n\n');
+    }
+
+    function renderQuickChoices(choices = []) {
+      state.currentChoices = Array.isArray(choices) ? choices : [];
+      if (state.questionFormat === 'mcq' && state.currentChoices.length) {
+        el.quickChoiceBox.innerHTML = state.currentChoices.map((c, idx) => `
+          <button type="button" data-choice-val="${escapeHtml(c)}" class="quick-choice-btn text-left px-3.5 py-2.5 rounded-lg bg-[#0b0d11] hover:bg-zinc-900 border border-zinc-800 hover:border-zinc-600 text-xs text-zinc-200 transition">
+            ${escapeHtml(c)}
+          </button>
+        `).join('');
+        el.quickChoiceBox.classList.remove('hidden');
+      } else if (state.questionFormat === 'ox') {
+        el.quickChoiceBox.innerHTML = `
+          <button type="button" data-choice-val="O (맞다)" class="quick-choice-btn py-2.5 rounded-lg bg-[#0b0d11] hover:bg-zinc-900 border border-zinc-800 hover:border-emerald-700 text-sm font-bold text-emerald-400 transition">O (맞다)</button>
+          <button type="button" data-choice-val="X (틀리다)" class="quick-choice-btn py-2.5 rounded-lg bg-[#0b0d11] hover:bg-zinc-900 border border-zinc-800 hover:border-rose-700 text-sm font-bold text-rose-400 transition">X (틀리다)</button>
+        `;
+        el.quickChoiceBox.classList.remove('hidden');
+      } else {
+        el.quickChoiceBox.classList.add('hidden');
+        el.quickChoiceBox.innerHTML = '';
+        return;
+      }
+
+      el.quickChoiceBox.querySelectorAll('.quick-choice-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (state.isLoading || el.submitAnswerBtn.disabled) return;
+          el.userAnswerInput.value = btn.dataset.choiceVal;
+          handleSubmitAnswer();
+        });
+      });
+    }
+
+    function buildHistoryContextBlock() {
+      if (!state.history.length) return '[이전 면접 대화 이력]\n없음 (첫 번째 질문입니다.)';
+      const recent = state.history.slice(-6).map(h =>
+        `- Q${h.qNum}: ${h.question}\n  답변(${h.score}점): ${h.answer.slice(0, 180)}\n  누락 키워드: ${h.missing.join(', ') || '없음'}`
+      ).join('\n');
+      return `[이전 면접 대화 이력 (최근 문항)]\n${recent}`;
+    }
+
+    function updateQuestionCounterUI() {
+      el.questionNumberDisplay.textContent = state.targetQuestions > 0
+        ? `Q${state.questionCount} / ${state.targetQuestions}`
+        : `Q${state.questionCount}`;
+    }
+
+    // Voice Helpers (Optional TTS & STT)
+    function stopSpeech() {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+    }
+
+    function speakQuestion(text, force = false) {
+      if (!force && !state.enableTTS) return;
+      if (!('speechSynthesis' in window) || !text) return;
+      stopSpeech();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = state.interviewLang === 'en' ? 'en-US' : 'ko-KR';
+      utter.rate = state.ttsRate || 1.0;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function stopMic(preserveStatus = false) {
+      state.isStartingMic = false;
+      if (state.recognition) {
+        const rec = state.recognition;
+        state.recognition = null;
+        state.isListening = false;
+        try { rec.stop(); } catch (_) {}
+      } else {
+        state.isListening = false;
+      }
+      el.micBtn.textContent = '음성으로 답변';
+      el.micBtn.classList.remove('bg-rose-950/60', 'border-rose-700', 'text-rose-200');
+      if (!preserveStatus) {
+        el.micStatusText.textContent = '두루뭉술한 표현은 감점됩니다.';
+      }
+    }
+
+    async function toggleMic() {
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRec) {
+        alert('현재 브라우저는 음성 인식(Web Speech API)을 지원하지 않습니다. Chrome 또는 Edge를 사용해 주세요.');
+        return;
+      }
+      if (state.isListening) {
+        stopMic();
+        return;
+      }
+      if (state.isStartingMic) return;
+      state.isStartingMic = true;
+
+      // Request mic permission explicitly so silent failures are caught clearly
+      if (navigator.mediaDevices?.getUserMedia) {
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          stream.getTracks().forEach(t => t.stop());
+        } catch (permErr) {
+          state.isStartingMic = false;
+          el.micStatusText.textContent = '마이크 권한이 없거나 연결된 마이크를 찾을 수 없습니다. 브라우저 주소창에서 마이크를 허용해 주세요.';
+          return;
+        }
+      }
+      if (!state.isStartingMic) return;
+
+      let committedText = el.userAnswerInput.value.trim();
+      let noSpeechRetries = 0;
+
+      const startRecognitionInstance = () => {
+        const rec = new SpeechRec();
+        rec.continuous = true;
+        rec.interimResults = true;
+        rec.lang = state.interviewLang === 'en' ? 'en-US' : 'ko-KR';
+        const baseText = committedText;
+        let retryOnEnd = false;
+
+        rec.onstart = () => {
+          state.isStartingMic = false;
+          state.isListening = true;
+          el.micBtn.textContent = '음성 입력 중지';
+          el.micBtn.classList.add('bg-rose-950/60', 'border-rose-700', 'text-rose-200');
+          el.micStatusText.textContent = '마이크가 켜져 있습니다. 말씀하시면 실시간 입력됩니다.';
+        };
+        rec.onresult = (event) => {
+          noSpeechRetries = 0;
+          let transcript = '';
+          for (let i = 0; i < event.results.length; i++) {
+            transcript += event.results[i][0].transcript;
+          }
+          el.userAnswerInput.value = baseText ? `${baseText} ${transcript}` : transcript;
+        };
+        rec.onerror = (event) => {
+          const errMap = {
+            'not-allowed': '마이크 권한이 거부되었습니다. 주소창 왼쪽 아이콘에서 마이크를 허용해 주세요.',
+            'service-not-allowed': '현재 환경에서는 음성 인식 서비스를 사용할 수 없습니다.',
+            'audio-capture': '연결된 마이크 장치를 찾을 수 없습니다.',
+            'no-speech': '음성이 감지되지 않았습니다. 편하게 말씀해 주세요.',
+            'network': '음성 인식 네트워크 오류입니다. 일반 Chrome/Edge 브라우저에서 확인해 주세요.'
+          };
+          if (event.error === 'no-speech' && state.isListening && noSpeechRetries < 2) {
+            noSpeechRetries += 1;
+            retryOnEnd = true;
+            committedText = el.userAnswerInput.value.trim();
+            el.micStatusText.textContent = errMap['no-speech'];
+            return;
+          }
+          if (event.error !== 'aborted') {
+            el.micStatusText.textContent = errMap[event.error] || `마이크 오류(${event.error}): 텍스트로 입력해 주세요.`;
+            stopMic(true);
+          } else {
+            stopMic();
+          }
+        };
+        rec.onend = () => {
+          if (retryOnEnd && state.isListening && state.recognition === rec) {
+            retryOnEnd = false;
+            try {
+              startRecognitionInstance();
+              return;
+            } catch (_) {}
+          }
+          if (state.isListening && state.recognition === rec) stopMic(true);
+        };
+        state.recognition = rec;
+
+        try {
+          rec.start();
+        } catch (err) {
+          el.micStatusText.textContent = '마이크 시작 실패: 다시 눌러주세요.';
+          stopMic(true);
+        }
+      };
+
+      startRecognitionInstance();
+    }
+
+    el.speakQuestionBtn.addEventListener('click', () => speakQuestion(state.currentQuestion, true));
+    el.micBtn.addEventListener('click', toggleMic);
+
+    // Balanced Sampling for Large / Multi-File Materials
+    function sampleTextBalanced(text, budget) {
+      if (text.length <= budget) return text;
+      const headLen = Math.floor(budget * 0.45);
+      const midLen = Math.floor(budget * 0.30);
+      const tailLen = budget - headLen - midLen;
+      const midStart = Math.max(headLen, Math.floor((text.length - midLen) / 2));
+      return [
+        text.slice(0, headLen),
+        '\n...[중략]...\n',
+        text.slice(midStart, midStart + midLen),
+        '\n...[중략]...\n',
+        text.slice(text.length - tailLen)
+      ].join('');
+    }
+
+    function prepareReferenceMaterial(rawText, maxChars = 6000) {
+      const trimmed = rawText.trim();
+      if (trimmed.length <= maxChars) return trimmed;
+
+      if (state.loadedFiles.length > 1) {
+        const perFileBudget = Math.max(800, Math.floor(maxChars / state.loadedFiles.length) - 40);
+        return state.loadedFiles
+          .map(f => `=== ${f.path} ===\n${sampleTextBalanced(f.text, perFileBudget)}`)
+          .join('\n\n')
+          .slice(0, maxChars);
+      }
+      return sampleTextBalanced(trimmed, maxChars);
+    }
+
+    // Study Presets (Save / Load Context + Material)
+    const PRESETS_STORAGE_KEY = 'interview_study_presets';
+
+    function loadStudyPresets() {
+      try {
+        return JSON.parse(localStorage.getItem(PRESETS_STORAGE_KEY) || '[]');
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function renderStudyPresets() {
+      const presets = loadStudyPresets();
+      if (!presets.length) {
+        el.savedPresetsList.innerHTML = '<span class="text-xs text-zinc-600">없음</span>';
+        return;
+      }
+      el.savedPresetsList.innerHTML = presets.map((p, idx) => `
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#0b0d11] border border-zinc-800 text-xs text-zinc-200">
+          <button type="button" data-load-preset="${idx}" class="load-preset-btn hover:text-white font-medium">${escapeHtml(p.title)}</button>
+          <button type="button" data-del-preset="${idx}" class="del-preset-btn text-zinc-500 hover:text-rose-400" title="삭제">✕</button>
+        </span>
+      `).join('');
+
+      el.savedPresetsList.querySelectorAll('.load-preset-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = loadStudyPresets()[parseInt(btn.dataset.loadPreset, 10)];
+          if (!item) return;
+          el.userContextInput.value = item.userContext || '';
+          state.userContext = el.userContextInput.value.trim().slice(0, 1500);
+          localStorage.setItem('user_interview_context', el.userContextInput.value);
+
+          state.loadedFiles = [];
+          state.pdfDoc = null;
+          state.pdfFileName = '';
+          el.fileBadgeBox.classList.add('hidden');
+          el.pdfRangeBox.classList.add('hidden');
+          el.referenceMaterial.value = item.referenceText || '';
+          updateCharCount();
+          detectMaterialFormat(el.referenceMaterial.value);
+        });
+      });
+
+      el.savedPresetsList.querySelectorAll('.del-preset-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const list = loadStudyPresets();
+          list.splice(parseInt(btn.dataset.delPreset, 10), 1);
+          localStorage.setItem(PRESETS_STORAGE_KEY, JSON.stringify(list));
+          renderStudyPresets();
+        });
+      });
+    }
+
+    el.savePresetBtn.addEventListener('click', () => {
+      const ref = el.referenceMaterial.value.trim();
+      if (ref.length < 30 && !el.userContextInput.value.trim()) {
+        alert('저장할 응시자 상황이나 참고 자료를 먼저 입력해 주세요.');
+        return;
+      }
+      const title = prompt('저장할 세트 이름을 입력하세요 (예: 운영체제 기말, 백엔드 면접)');
+      if (!title || !title.trim()) return;
+
+      const list = loadStudyPresets();
+      list.unshift({
+        id: Date.now(),
+        title: title.trim().slice(0, 30),
+        userContext: el.userContextInput.value.trim().slice(0, 1500),
+        referenceText: ref.slice(0, 60000)
+      });
+      try {
+        localStorage.setItem(PRESETS_STORAGE_KEY, JSON.stringify(list.slice(0, 12)));
+        renderStudyPresets();
+      } catch (_) {
+        alert('브라우저 저장 공간이 부족합니다. 기존 세트를 일부 삭제한 뒤 다시 시도해 주세요.');
+      }
+    });
+
+    // Topic / Chapter Extractor
+    function renderTopicsUI() {
+      if (!state.extractedTopics.length) {
+        el.topicsBox.classList.add('hidden');
+        el.topicsChipList.innerHTML = '';
+        return;
+      }
+      el.topicsBox.classList.remove('hidden');
+      el.topicsChipList.innerHTML = state.extractedTopics.map(t => {
+        const active = state.selectedTopics.includes(t);
+        const cls = active
+          ? 'bg-zinc-100 text-zinc-950 border-zinc-100 font-semibold'
+          : 'bg-zinc-900 text-zinc-300 border-zinc-800 hover:border-zinc-600';
+        return `<button type="button" data-topic="${escapeHtml(t)}" class="topic-chip-btn text-xs px-2.5 py-1 rounded-md border transition ${cls}">${escapeHtml(t)}</button>`;
+      }).join('');
+
+      el.topicsChipList.querySelectorAll('.topic-chip-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const t = btn.dataset.topic;
+          if (state.selectedTopics.includes(t)) {
+            state.selectedTopics = state.selectedTopics.filter(x => x !== t);
+          } else {
+            state.selectedTopics.push(t);
+          }
+          renderTopicsUI();
+        });
+      });
+    }
+
+    el.clearTopicsBtn.addEventListener('click', () => {
+      state.selectedTopics = [];
+      renderTopicsUI();
+    });
+
+    el.extractTopicsBtn.addEventListener('click', async () => {
+      const ref = el.referenceMaterial.value.trim();
+      if (ref.length < 30) {
+        alert('단원을 추출할 참고 자료를 최소 30자 이상 입력해 주세요.');
+        return;
+      }
+      if (!getActiveApiKey()) {
+        setModalProvider(state.provider);
+        el.settingsModal.classList.remove('hidden');
+        return;
+      }
+      const orig = el.extractTopicsBtn.textContent;
+      el.extractTopicsBtn.disabled = true;
+      el.extractTopicsBtn.textContent = '추출 중...';
+      const prompt = `아래 [참고 자료]에서 핵심 단원 또는 주요 토픽 5~8개를 짧은 키워드/제목 형태로 추출하세요.\n\n[참고 자료]\n${prepareReferenceMaterial(ref)}`;
+      const schema = {
+        type: 'OBJECT',
+        properties: { topics: { type: 'ARRAY', items: { type: 'STRING' } } },
+        required: ['topics']
+      };
+      try {
+        const res = await callGemini(prompt, schema);
+        state.extractedTopics = (res.topics || []).slice(0, 10);
+        state.selectedTopics = [];
+        renderTopicsUI();
+      } catch (err) {
+        alert('단원 추출 중 오류가 발생했습니다: ' + err.message);
+      } finally {
+        el.extractTopicsBtn.disabled = false;
+        el.extractTopicsBtn.textContent = orig;
+      }
+    });
+
+    // Expected Questions Study Guide & Flashcard Mode
+    function renderFlashcard() {
+      const items = state.studyGuideItems;
+      if (!items.length) return;
+      const idx = Math.max(0, Math.min(items.length - 1, state.flashcardIdx));
+      state.flashcardIdx = idx;
+      const item = items[idx];
+      el.flashcardIndexText.textContent = `${idx + 1} / ${items.length}`;
+      el.flashcardQuestionText.textContent = item.question;
+      el.flashcardKeywords.innerHTML = (item.key_points || [])
+        .map(k => `<span class="text-[11px] px-2 py-0.5 rounded bg-zinc-900 text-zinc-300 border border-zinc-800">${escapeHtml(k)}</span>`).join('');
+      el.flashcardSampleAnswer.textContent = item.sample_answer;
+      el.flashcardAnswerArea.classList.add('hidden');
+      el.flashcardFlipBtn.textContent = '답변 보기';
+    }
+
+    el.toggleFlashcardBtn.addEventListener('click', () => {
+      state.flashcardMode = !state.flashcardMode;
+      el.toggleFlashcardBtn.textContent = state.flashcardMode ? '전체 목록 보기' : '플래시카드 모드';
+      el.studyGuideList.classList.toggle('hidden', state.flashcardMode);
+      el.flashcardContainer.classList.toggle('hidden', !state.flashcardMode);
+      if (state.flashcardMode) {
+        state.flashcardIdx = 0;
+        renderFlashcard();
+      }
+    });
+    el.flashcardFlipBtn.addEventListener('click', () => {
+      const hidden = el.flashcardAnswerArea.classList.toggle('hidden');
+      el.flashcardFlipBtn.textContent = hidden ? '답변 보기' : '답변 숨기기';
+    });
+    el.flashcardPrevBtn.addEventListener('click', () => {
+      if (state.flashcardIdx > 0) { state.flashcardIdx -= 1; renderFlashcard(); }
+    });
+    el.flashcardNextBtn.addEventListener('click', () => {
+      if (state.flashcardIdx < state.studyGuideItems.length - 1) { state.flashcardIdx += 1; renderFlashcard(); }
+    });
+
+    el.closeStudyGuideBtn.addEventListener('click', () => el.studyGuideModal.classList.add('hidden'));
+    el.startFromGuideBtn.addEventListener('click', () => {
+      el.studyGuideModal.classList.add('hidden');
+      el.startInterviewBtn.click();
+    });
+    el.copyStudyGuideBtn.addEventListener('click', async () => {
+      if (!state.studyGuideItems.length) return;
+      const md = state.studyGuideItems.map((item, idx) =>
+        `### ${idx + 1}. ${item.question}\n- **핵심 키워드:** ${(item.key_points || []).join(', ')}\n- **모범 답안:** ${item.sample_answer}\n`
+      ).join('\n');
+      await navigator.clipboard.writeText(md);
+      const orig = el.copyStudyGuideBtn.textContent;
+      el.copyStudyGuideBtn.textContent = '복사됨';
+      setTimeout(() => (el.copyStudyGuideBtn.textContent = orig), 2000);
+    });
+
+    el.generateStudyGuideBtn.addEventListener('click', async () => {
+      const ref = el.referenceMaterial.value.trim();
+      if (ref.length < 30) {
+        alert('예상 질문을 뽑을 참고 자료를 최소 30자 이상 입력해 주세요.');
+        return;
+      }
+      if (!getActiveApiKey()) {
+        setModalProvider(state.provider);
+        el.settingsModal.classList.remove('hidden');
+        return;
+      }
+
+      state.userContext = el.userContextInput.value.trim().slice(0, 1500);
+      state.interviewLang = el.interviewLangSelect.value;
+      state.interviewMode = el.interviewModeSelect.value;
+      state.questionFormat = el.questionFormatSelect.value;
+      state.difficulty = el.difficultySelect.value;
+      const sampledRef = prepareReferenceMaterial(ref);
+      const origText = el.generateStudyGuideBtn.textContent;
+      el.generateStudyGuideBtn.disabled = true;
+      el.generateStudyGuideBtn.textContent = '질문 생성 중...';
+
+      const guidePrompt = `아래 [응시자/지원자 배경 및 상황]과 [참고 자료]를 바탕으로 시험/면접에 나올 확률이 높은 핵심 예상 질문 10개를 생성하세요.
+각 문항마다 핵심 키워드(2~4개)와 간결한 모범 답안(2~3문장)을 포함하세요.
+
+${buildUserContextPromptBlock()}
+
+[참고 자료]
+${sampledRef}`;
+
+      const guideSchema = {
+        type: 'OBJECT',
+        properties: {
+          study_items: {
+            type: 'ARRAY',
+            items: {
+              type: 'OBJECT',
+              properties: {
+                question: { type: 'STRING' },
+                choices: { type: 'ARRAY', items: { type: 'STRING' } },
+                key_points: { type: 'ARRAY', items: { type: 'STRING' } },
+                sample_answer: { type: 'STRING' }
+              },
+              required: ['question', 'choices', 'key_points', 'sample_answer']
+            }
+          }
+        },
+        required: ['study_items']
+      };
+
+      try {
+        const res = await callGemini(guidePrompt, guideSchema, 2500);
+        state.studyGuideItems = res.study_items || [];
+        state.flashcardMode = false;
+        el.toggleFlashcardBtn.textContent = '플래시카드 모드';
+        el.studyGuideList.classList.remove('hidden');
+        el.flashcardContainer.classList.add('hidden');
+        el.studyGuideList.innerHTML = state.studyGuideItems.map((item, idx) => `
+          <div class="bg-[#0b0d11] border border-zinc-800 rounded-lg p-4 space-y-2">
+            <div class="text-sm font-semibold text-zinc-100">${idx + 1}. ${escapeHtml(item.question)}</div>
+            ${(item.choices || []).length ? `<div class="grid sm:grid-cols-2 gap-1.5 text-xs text-zinc-300">${item.choices.map(c => `<div class="px-2.5 py-1 rounded bg-zinc-900 border border-zinc-800">${escapeHtml(c)}</div>`).join('')}</div>` : ''}
+            <div class="flex flex-wrap gap-1.5">
+              ${(item.key_points || []).map(k => `<span class="text-[11px] px-2 py-0.5 rounded bg-zinc-900 text-zinc-300 border border-zinc-800">${escapeHtml(k)}</span>`).join('')}
+            </div>
+            <p class="text-xs text-zinc-300 leading-relaxed">${escapeHtml(item.sample_answer)}</p>
+          </div>
+        `).join('');
+        el.studyGuideModal.classList.remove('hidden');
+      } catch (err) {
+        alert('예상 질문 생성 중 오류가 발생했습니다: ' + err.message);
+      } finally {
+        el.generateStudyGuideBtn.disabled = false;
+        el.generateStudyGuideBtn.textContent = origText;
+      }
+    });
+
+    function resetQuestionAssistUI() {
+      state.usedHintForCurrent = false;
+      el.hintBox.classList.add('hidden');
+      el.hintBox.textContent = '';
+      el.hintBtn.disabled = false;
+      el.hintBtn.textContent = '힌트 (-5점)';
+    }
+
+    // Start Interview
+    el.startInterviewBtn.addEventListener('click', async () => {
+      const ref = el.referenceMaterial.value.trim();
+      if (ref.length < 30) {
+        alert('면접을 진행할 참고 자료를 최소 30자 이상 입력하거나 PDF 파일을 업로드해 주세요.');
+        return;
+      }
+      if (!getActiveApiKey()) {
+        setModalProvider(state.provider);
+        el.settingsModal.classList.remove('hidden');
+        return;
+      }
+
+      state.userContext = el.userContextInput.value.trim().slice(0, 1500);
+      localStorage.setItem('user_interview_context', el.userContextInput.value);
+      state.referenceMaterial = prepareReferenceMaterial(ref);
+      state.pressureLevel = parseInt(el.initialPressureSelect.value, 10);
+      state.targetQuestions = parseInt(el.targetQuestionsSelect.value, 10) || 0;
+      state.timeLimitSeconds = parseInt(el.timeLimitSelect.value, 10);
+      if (Number.isNaN(state.timeLimitSeconds)) state.timeLimitSeconds = 40;
+      state.thinkTimeSeconds = parseInt(el.thinkTimeSelect.value, 10) || 0;
+      state.interviewMode = el.interviewModeSelect.value;
+      state.questionFormat = el.questionFormatSelect.value;
+      state.difficulty = el.difficultySelect.value;
+      state.interviewLang = el.interviewLangSelect.value;
+      localStorage.setItem('advance_mode', state.advanceMode);
+      state.pendingNextQuestion = '';
+      state.pendingNextChoices = [];
+      el.proceedNextBtn.classList.add('hidden');
+      state.ttsRate = parseFloat(el.ttsRateSelect.value) || 1.0;
+      state.enableTTS = el.enableTtsCheckbox.checked;
+      state.enableSTT = el.enableSttCheckbox.checked;
+      state.questionCount = 1;
+      state.history = [];
+      state.isRetryingLast = false;
+      stopTimer();
+      resetTimerUI();
+      resetQuestionAssistUI();
+      el.timerLimitLabel.textContent = state.timeLimitSeconds > 0
+        ? `소요 시간 (기준 ${state.timeLimitSeconds}초)`
+        : '경과 시간 (제한 없음)';
+      el.examinerRoleBadge.textContent = state.interviewMode === 'panel' ? getCurrentPanelRole() : '질문';
+      el.codeAnswerInput.value = '';
+      el.codeInputBox.classList.add('hidden');
+
+      el.setupView.classList.add('hidden');
+      el.reportView.classList.add('hidden');
+      el.interviewView.classList.remove('hidden');
+      el.feedbackCard.classList.add('hidden');
+      el.structureFeedbackBox.classList.add('hidden');
+      el.modelAnswerBox.classList.add('hidden');
+      el.targetCompleteBox.classList.add('hidden');
+      el.examinerCard.classList.remove('hidden');
+      el.answerInputCard.classList.remove('hidden');
+      el.micBtn.classList.toggle('hidden', !state.enableSTT);
+
+      updateQuestionCounterUI();
+      updatePressureUI();
+      el.questionBox.textContent = '참고 자료와 응시자 상황을 분석하여 첫 번째 구술 질문을 생성하고 있습니다...';
+      el.userAnswerInput.value = '';
+      el.userAnswerInput.disabled = true;
+      el.submitAnswerBtn.disabled = true;
+      el.nextTopicBtn.disabled = true;
+      el.easierQuestionBtn.disabled = true;
+      el.hintBtn.disabled = true;
+
+      const initPrompt = `당신은 응시자의 상황에 맞춰 구술시험 또는 기술 면접을 진행하는 깐깐한 평가관입니다.
+아래 [응시자/지원자 배경 및 상황]과 [참고 자료]를 바탕으로 가장 핵심적인 개념 하나를 선택하여 첫 번째 질문 1개만 생성하세요.
+현재 압박 레벨은 ${state.pressureLevel} (1~5)입니다.
+- 레벨 1~2: 차분하고 객관적인 평가관/교수님 톤.
+- 레벨 3: 핵심을 찌르는 날카로운 질문 톤.
+- 레벨 4~5: 긴장감을 주는 엄격하고 압박감 있는 톤.
+
+${buildUserContextPromptBlock()}
+
+[참고 자료]
+${state.referenceMaterial}`;
+
+      const initSchema = {
+        type: 'OBJECT',
+        properties: {
+          first_question: { type: 'STRING' },
+          choices: { type: 'ARRAY', items: { type: 'STRING' } }
+        },
+        required: ['first_question', 'choices']
+      };
+
+      const genStart = Date.now();
+      el.questionBox.textContent = '질문을 생성하고 있습니다... (0.0초 · 상위 추론 모델은 시간이 조금 더 걸릴 수 있습니다)';
+      const genTicker = setInterval(() => {
+        const s = ((Date.now() - genStart) / 1000).toFixed(1);
+        el.questionBox.textContent = `질문을 생성하고 있습니다... (${s}초 · 빠른 응답은 Flash 모델 권장)`;
+      }, 200);
+
+      try {
+        const result = await callGemini(initPrompt, initSchema);
+        clearInterval(genTicker);
+        state.currentQuestion = result.first_question;
+        el.questionBox.textContent = state.currentQuestion;
+        renderQuickChoices(result.choices);
+        beginQuestionPhase();
+      } catch (err) {
+        clearInterval(genTicker);
+        alert(err.message);
+        el.setupView.classList.remove('hidden');
+        el.interviewView.classList.add('hidden');
+      }
+    });
+
+    // Switch to a different topic
+    el.nextTopicBtn.addEventListener('click', async () => {
+      if (state.isLoading) return;
+      stopTimer();
+      resetTimerUI();
+      stopMic();
+      stopSpeech();
+      state.isLoading = true;
+      el.userAnswerInput.disabled = true;
+      el.submitAnswerBtn.disabled = true;
+      el.nextTopicBtn.disabled = true;
+      el.easierQuestionBtn.disabled = true;
+      el.questionBox.textContent = '다른 핵심 주제로 새로운 질문을 생성하고 있습니다...';
+
+      const topicPrompt = `당신은 응시자의 상황에 맞춰 구술시험 또는 기술 면접을 진행하는 깐깐한 평가관입니다.
+이전 질문("${state.currentQuestion}")과는 다른 새로운 핵심 주제를 [참고 자료]에서 골라 질문 1개만 생성하세요.
+이미 물어본 [이전 면접 대화 이력]의 주제와 겹치지 않게 출제하세요.
+현재 압박 레벨은 ${state.pressureLevel} (1~5)입니다.
+
+${buildUserContextPromptBlock()}
+
+${buildHistoryContextBlock()}
+
+[참고 자료]
+${state.referenceMaterial}`;
+
+      const topicSchema = {
+        type: 'OBJECT',
+        properties: {
+          next_question: { type: 'STRING' },
+          choices: { type: 'ARRAY', items: { type: 'STRING' } }
+        },
+        required: ['next_question', 'choices']
+      };
+
+      try {
+        const res = await callGemini(topicPrompt, topicSchema);
+        state.currentQuestion = res.next_question;
+        state.isRetryingLast = false;
+        resetQuestionAssistUI();
+        el.questionBox.textContent = state.currentQuestion;
+        renderQuickChoices(res.choices);
+        el.examinerStatusText.textContent = '새로운 주제로 전환되었습니다. 답변하세요.';
+        el.userAnswerInput.value = '';
+        el.codeAnswerInput.value = '';
+        beginQuestionPhase();
+      } catch (err) {
+        alert('주제 전환 중 오류가 발생했습니다: ' + err.message);
+        el.questionBox.textContent = state.currentQuestion;
+        el.userAnswerInput.disabled = false;
+        el.submitAnswerBtn.disabled = false;
+        el.nextTopicBtn.disabled = false;
+        el.easierQuestionBtn.disabled = false;
+        el.hintBtn.disabled = false;
+        if (!el.answerInputCard.classList.contains('hidden')) {
+          startTimer();
+        }
+      } finally {
+        state.isLoading = false;
+      }
+    });
+
+    // Make Current Question Easier
+    el.easierQuestionBtn.addEventListener('click', async () => {
+      if (state.isLoading || !state.currentQuestion) return;
+      stopTimer();
+      resetTimerUI();
+      stopMic();
+      stopSpeech();
+      state.isLoading = true;
+      state.difficulty = 'easy';
+      el.difficultySelect.value = 'easy';
+      el.userAnswerInput.disabled = true;
+      el.submitAnswerBtn.disabled = true;
+      el.nextTopicBtn.disabled = true;
+      el.easierQuestionBtn.disabled = true;
+      el.questionBox.textContent = '같은 주제를 더 쉽고 간단하게 바꿔서 출제하고 있습니다...';
+
+      const easierPrompt = `현재 질문이 응시자에게 너무 어렵습니다. 같은 핵심 주제를 다루되, 전문 용어 압박을 줄이고 초보자도 이해하기 쉽게 풀어서 1~2문장의 쉬운 질문으로 변형해 주세요.
+${buildUserContextPromptBlock()}
+
+[기존 질문]
+${state.currentQuestion}
+
+[참고 자료]
+${state.referenceMaterial}`;
+
+      const easierSchema = {
+        type: 'OBJECT',
+        properties: {
+          easier_question: { type: 'STRING' },
+          choices: { type: 'ARRAY', items: { type: 'STRING' } }
+        },
+        required: ['easier_question', 'choices']
+      };
+
+      try {
+        const res = await callGemini(easierPrompt, easierSchema);
+        state.currentQuestion = res.easier_question;
+        resetQuestionAssistUI();
+        el.questionBox.textContent = state.currentQuestion;
+        renderQuickChoices(res.choices);
+        el.examinerStatusText.textContent = '난이도를 쉽게 조정했습니다. 편하게 답변해 보세요.';
+        el.userAnswerInput.value = '';
+        el.codeAnswerInput.value = '';
+        beginQuestionPhase();
+      } catch (err) {
+        alert('질문 변형 중 오류가 발생했습니다: ' + err.message);
+        el.questionBox.textContent = state.currentQuestion;
+        beginQuestionPhase();
+      } finally {
+        state.isLoading = false;
+      }
+    });
+
+    // Keyword Hint (-5 pts)
+    el.hintBtn.addEventListener('click', async () => {
+      if (state.isLoading || state.usedHintForCurrent || !state.currentQuestion) return;
+      const origText = el.hintBtn.textContent;
+      el.hintBtn.disabled = true;
+      el.hintBtn.textContent = '힌트 생성 중...';
+
+      const hintPrompt = `현재 질문에 대해 응시자가 답변의 방향을 잡을 수 있도록 [참고 자료]에서 핵심 키워드 2~3개와 짧은 1문장 방향 힌트만 제시하세요. 정답 전체를 알려주지 마세요.
+
+[질문]
+${state.currentQuestion}
+
+[참고 자료]
+${state.referenceMaterial}`;
+
+      const hintSchema = {
+        type: 'OBJECT',
+        properties: { hint_text: { type: 'STRING' } },
+        required: ['hint_text']
+      };
+
+      try {
+        const res = await callGemini(hintPrompt, hintSchema);
+        state.usedHintForCurrent = true;
+        el.hintBox.textContent = `힌트 (-5점 적용): ${res.hint_text}`;
+        el.hintBox.classList.remove('hidden');
+        el.hintBtn.textContent = '힌트 사용됨';
+      } catch (err) {
+        alert('힌트 생성 중 오류가 발생했습니다: ' + err.message);
+        el.hintBtn.disabled = false;
+        el.hintBtn.textContent = origText;
+      }
+    });
+
+    // Retry Last Question
+    el.retryQuestionBtn.addEventListener('click', () => {
+      if (state.isLoading || !state.history.length) return;
+      stopTimer();
+      resetTimerUI();
+      stopMic();
+      stopSpeech();
+      const last = state.history[state.history.length - 1];
+      state.isRetryingLast = true;
+      state.pendingNextQuestion = '';
+      state.pendingNextChoices = [];
+      el.proceedNextBtn.classList.add('hidden');
+      state.currentQuestion = last.question;
+      state.questionCount = last.qNum;
+      resetQuestionAssistUI();
+      updateQuestionCounterUI();
+
+      el.examinerCard.classList.remove('hidden');
+      el.answerInputCard.classList.remove('hidden');
+      el.targetCompleteBox.classList.add('hidden');
+      el.questionBox.textContent = state.currentQuestion;
+      renderQuickChoices(last.choices || []);
+      el.examinerStatusText.textContent = `Q${last.qNum} 재도전 중입니다. 보완해서 다시 답변하세요.`;
+      el.userAnswerInput.value = '';
+      el.codeAnswerInput.value = '';
+      el.submitAnswerBtn.textContent = '답변 제출';
+      beginQuestionPhase();
+    });
+
+    // Submit Answer & Evaluate
+    async function handleSubmitAnswer() {
+      if (state.isLoading) return;
+      const textAnswer = el.userAnswerInput.value.trim();
+      const codeSnippet = el.codeAnswerInput.value.trim();
+      const answer = codeSnippet ? `${textAnswer}\n\n[첨부 코드/수식]\n${codeSnippet}` : textAnswer;
+      if (!textAnswer && !codeSnippet) {
+        alert('답변을 입력한 뒤 제출해 주세요.');
+        return;
+      }
+
+      stopTimer();
+      stopMic();
+      stopSpeech();
+      const takenSeconds = Number(state.elapsedSeconds.toFixed(1));
+      const prevPressure = state.pressureLevel;
+      resetTimerUI();
+
+      state.isLoading = true;
+      el.userAnswerInput.disabled = true;
+      el.submitAnswerBtn.disabled = true;
+      el.nextTopicBtn.disabled = true;
+      el.easierQuestionBtn.disabled = true;
+      el.submitAnswerBtn.textContent = '평가관 채점 중...';
+      el.examinerStatusText.textContent = '참고 자료와 답변을 대조하여 채점하고 있습니다...';
+
+      const evalPrompt = `당신은 응시자의 상황에 맞춰 구술시험 또는 기술 면접을 진행하는 깐깐한 평가관입니다.
+입력으로 [응시자/지원자 배경 및 상황], [이전 면접 대화 이력], [참고 자료], [이전 질문], [사용자 답변], [답변 소요 시간(초)], [현재 압박 레벨(1~5)]이 주어집니다.
+
+다음 규칙에 따라 사용자의 답변을 평가하고 다음 행동을 결정하세요.
+1. 채점 기준: [참고 자료]의 핵심 개념이 정확히 포함되었는지 판별하세요. 두루뭉술한 표현이나 핑계는 감점하되, [응시자/지원자 배경 및 상황]에서 추론한 수준과 평가 목적(예: 비전공자 신입 vs 경력 이직 vs 전공 구술시험)에 맞는 기대치로 평가하세요. [이전 면접 대화 이력]과 모순되거나 반복 회피하는 부분도 짚어주세요.
+2. 답변 구조 평가(structure_score, structure_feedback): 두괄식(결론 우선), 근거/예시(STAR) 등 답변의 논리적 구성력을 0~100점으로 채점하고 1문장 피드백을 작성하세요.
+3. 모범 답안(model_answer): 응시자 수준에 맞춰 이 질문에서 고득점을 받기 위한 간결한 모범 답안 예시(2~4문장)를 작성하세요.
+4. 압박 레벨 조절:
+   - 점수가 70점 미만이거나${state.timeLimitSeconds > 0 ? ` 소요 시간이 ${state.timeLimitSeconds}초를 넘겼다면` : ''} 압박 레벨을 +1 올리세요 (최대 5).
+   - 점수가 80점 이상이고 논리적이라면 압박 레벨을 -1 내리세요 (최소 1).
+   - 그 외에는 현재 압박 레벨을 유지하세요.
+4. 페르소나 톤 조절:
+   - 레벨 1~2: 차분하고 객관적인 평가관/교수님 톤.
+   - 레벨 3: 핵심을 찌르는 날카로운 질문 톤.
+   - 레벨 4~5: 실망감을 드러내며 "그래서 핵심이 뭡니까?", "현업/시험장에서 그렇게 답하면 바로 탈락입니다" 식의 압박 톤.
+5. 꼬리 질문: 답변에서 가장 빈약했던 부분을 파고드는 후속 질문 1개만 생성하세요.
+
+${buildUserContextPromptBlock()}
+
+${buildHistoryContextBlock()}
+
+[참고 자료]
+${state.referenceMaterial}
+
+[이전 질문]
+${state.currentQuestion}
+
+[사용자 답변]
+${answer}
+
+[답변 소요 시간(초)]
+${takenSeconds}
+
+[현재 압박 레벨(1~5)]
+${prevPressure}`;
+
+      const evalSchema = {
+        type: 'OBJECT',
+        properties: {
+          score: { type: 'INTEGER' },
+          matched_keywords: { type: 'ARRAY', items: { type: 'STRING' } },
+          missing_keywords: { type: 'ARRAY', items: { type: 'STRING' } },
+          critique: { type: 'STRING' },
+          structure_score: { type: 'INTEGER' },
+          structure_feedback: { type: 'STRING' },
+          model_answer: { type: 'STRING' },
+          next_pressure_level: { type: 'INTEGER' },
+          next_question: { type: 'STRING' },
+          next_choices: { type: 'ARRAY', items: { type: 'STRING' } }
+        },
+        required: ['score', 'matched_keywords', 'missing_keywords', 'critique', 'structure_score', 'structure_feedback', 'model_answer', 'next_pressure_level', 'next_question', 'next_choices']
+      };
+
+      try {
+        const evalRes = await callGemini(evalPrompt, evalSchema);
+
+        // Apply hint penalty (-5) if used
+        const finalScore = Math.max(0, evalRes.score - (state.usedHintForCurrent ? 5 : 0));
+
+        // Enforce strict clamping & rule consistency
+        const isTimeExceeded = state.timeLimitSeconds > 0 && takenSeconds > state.timeLimitSeconds;
+        let nextLevel = Math.min(5, Math.max(1, evalRes.next_pressure_level));
+        if (finalScore < 70 || isTimeExceeded) {
+          nextLevel = Math.min(5, prevPressure + 1);
+        } else if (finalScore >= 80 && !isTimeExceeded) {
+          nextLevel = Math.max(1, prevPressure - 1);
+        }
+
+        // Save to history (replace last entry if retrying)
+        const record = {
+          qNum: state.questionCount,
+          question: state.currentQuestion,
+          choices: [...state.currentChoices],
+          answer,
+          seconds: takenSeconds,
+          score: finalScore,
+          matched: evalRes.matched_keywords || [],
+          missing: evalRes.missing_keywords || [],
+          critique: evalRes.critique + (state.usedHintForCurrent ? ' (힌트 사용 -5점)' : ''),
+          modelAnswer: evalRes.model_answer || '',
+          pressureAfter: nextLevel
+        };
+        if (state.isRetryingLast && state.history.length > 0) {
+          state.history[state.history.length - 1] = record;
+          state.isRetryingLast = false;
+        } else {
+          state.history.push(record);
+        }
+
+        // Render Feedback Card
+        el.feedbackCard.classList.remove('hidden');
+        el.lastScoreBadge.textContent = `${finalScore}점`;
+        el.lastScoreBadge.className = finalScore >= 80
+          ? 'px-3 py-1 rounded-full text-sm font-extrabold bg-emerald-500/20 text-emerald-400 border border-emerald-500/40'
+          : finalScore >= 70
+            ? 'px-3 py-1 rounded-full text-sm font-extrabold bg-amber-500/20 text-amber-400 border border-amber-500/40'
+            : 'px-3 py-1 rounded-full text-sm font-extrabold bg-rose-500/20 text-rose-400 border border-rose-500/40';
+
+        el.lastTimeBadge.textContent = `소요 시간: ${takenSeconds}초 ${isTimeExceeded ? `(${state.timeLimitSeconds}초 초과)` : ''}`;
+
+        if (nextLevel > prevPressure) {
+          el.pressureDeltaBadge.textContent = `압박 상승 (Lv.${prevPressure} → Lv.${nextLevel})`;
+          el.pressureDeltaBadge.className = 'text-xs font-medium px-2.5 py-1 rounded-md bg-rose-950/60 text-rose-300 border border-rose-800/60';
+        } else if (nextLevel < prevPressure) {
+          el.pressureDeltaBadge.textContent = `압박 완화 (Lv.${prevPressure} → Lv.${nextLevel})`;
+          el.pressureDeltaBadge.className = 'text-xs font-medium px-2.5 py-1 rounded-md bg-emerald-950/60 text-emerald-300 border border-emerald-800/60';
+        } else {
+          el.pressureDeltaBadge.textContent = `압박 유지 (Lv.${nextLevel})`;
+          el.pressureDeltaBadge.className = 'text-xs font-medium px-2.5 py-1 rounded-md bg-zinc-900 text-zinc-300 border border-zinc-800';
+        }
+
+        el.critiqueText.textContent = evalRes.critique;
+        if (typeof evalRes.structure_score === 'number') {
+          el.structureScoreBadge.textContent = `${evalRes.structure_score}점`;
+          el.structureFeedbackText.textContent = evalRes.structure_feedback || '';
+          el.structureFeedbackBox.classList.remove('hidden');
+        } else {
+          el.structureFeedbackBox.classList.add('hidden');
+        }
+        if (evalRes.model_answer) {
+          el.modelAnswerText.textContent = evalRes.model_answer;
+          el.modelAnswerBox.classList.remove('hidden');
+        } else {
+          el.modelAnswerBox.classList.add('hidden');
+        }
+
+        el.matchedKeywordsList.innerHTML = (evalRes.matched_keywords?.length ? evalRes.matched_keywords : ['없음'])
+          .map(k => `<span class="px-2 py-0.5 rounded bg-emerald-900/50 text-emerald-300 border border-emerald-700/50">${escapeHtml(k)}</span>`).join('');
+        el.missingKeywordsList.innerHTML = (evalRes.missing_keywords?.length ? evalRes.missing_keywords : ['없음'])
+          .map(k => `<span class="px-2 py-0.5 rounded bg-rose-900/50 text-rose-300 border border-rose-700/50">${escapeHtml(k)}</span>`).join('');
+
+        // Check if target questions reached
+        state.pressureLevel = nextLevel;
+        updatePressureUI();
+        state.pendingNextQuestion = evalRes.next_question;
+        state.pendingNextChoices = evalRes.next_choices || [];
+
+        if (state.targetQuestions > 0 && state.questionCount >= state.targetQuestions) {
+          state.currentQuestion = evalRes.next_question;
+          el.proceedNextBtn.classList.add('hidden');
+          el.examinerCard.classList.add('hidden');
+          el.answerInputCard.classList.add('hidden');
+          el.targetCompleteBox.classList.remove('hidden');
+          el.submitAnswerBtn.textContent = '답변 제출';
+          return;
+        }
+
+        if (state.advanceMode === 'review') {
+          el.examinerCard.classList.add('hidden');
+          el.answerInputCard.classList.add('hidden');
+          el.proceedNextBtn.classList.remove('hidden');
+          el.submitAnswerBtn.textContent = '답변 제출';
+          return;
+        }
+
+        proceedNextQuestion();
+      } catch (err) {
+        alert('채점 중 오류가 발생했습니다: ' + err.message);
+        el.userAnswerInput.disabled = false;
+        el.submitAnswerBtn.disabled = false;
+        el.nextTopicBtn.disabled = false;
+        el.easierQuestionBtn.disabled = false;
+        el.submitAnswerBtn.textContent = '답변 제출';
+      } finally {
+        state.isLoading = false;
+      }
+    }
+
+    function proceedNextQuestion() {
+      state.questionCount += 1;
+      state.currentQuestion = state.pendingNextQuestion || state.currentQuestion;
+      const choices = state.pendingNextChoices || [];
+      state.pendingNextQuestion = '';
+      state.pendingNextChoices = [];
+
+      el.proceedNextBtn.classList.add('hidden');
+      el.examinerCard.classList.remove('hidden');
+      el.answerInputCard.classList.remove('hidden');
+      resetQuestionAssistUI();
+      updateQuestionCounterUI();
+      el.examinerRoleBadge.textContent = state.interviewMode === 'panel' ? getCurrentPanelRole() : '질문';
+      el.questionBox.textContent = state.currentQuestion;
+      renderQuickChoices(choices);
+      el.examinerStatusText.textContent = '꼬리 질문이 출제되었습니다. 답변하세요.';
+      el.userAnswerInput.value = '';
+      el.codeAnswerInput.value = '';
+      el.submitAnswerBtn.textContent = '답변 제출';
+      beginQuestionPhase();
+    }
+
+    function setAdvanceMode(mode) {
+      state.advanceMode = mode === 'auto' ? 'auto' : 'review';
+      localStorage.setItem('advance_mode', state.advanceMode);
+      const activeCls = 'advance-mode-card text-left p-3 rounded-lg border border-zinc-400 bg-zinc-900/90 transition';
+      const idleCls = 'advance-mode-card text-left p-3 rounded-lg border border-zinc-800 bg-[#0b0d11] hover:border-zinc-700 opacity-75 hover:opacity-100 transition';
+      el.advanceReviewBtn.className = state.advanceMode === 'review' ? activeCls : idleCls;
+      el.advanceAutoBtn.className = state.advanceMode === 'auto' ? activeCls : idleCls;
+    }
+
+    el.advanceReviewBtn.addEventListener('click', () => setAdvanceMode('review'));
+    el.advanceAutoBtn.addEventListener('click', () => setAdvanceMode('auto'));
+    el.proceedNextBtn.addEventListener('click', proceedNextQuestion);
+
+    el.submitAnswerBtn.addEventListener('click', handleSubmitAnswer);
+    el.userAnswerInput.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+        handleSubmitAnswer();
+      }
+    });
+
+    // Past Session History & Weak Keywords (localStorage)
+    const HISTORY_STORAGE_KEY = 'interview_session_history';
+
+    function loadPastSessions() {
+      try {
+        return JSON.parse(localStorage.getItem(HISTORY_STORAGE_KEY) || '[]');
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function saveSessionToHistory(avgScore, total, avgTime, missingArr) {
+      const sessions = loadPastSessions();
+      sessions.unshift({
+        id: Date.now(),
+        date: new Date().toLocaleString('ko-KR', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }),
+        context: state.userContext || '일반 구술/기술면접',
+        avgScore,
+        total,
+        avgTime,
+        missing: missingArr
+      });
+      localStorage.setItem(HISTORY_STORAGE_KEY, JSON.stringify(sessions.slice(0, 20)));
+    }
+
+    function renderHistoryTrendChart(sessions) {
+      const recent = sessions.slice(0, 10).reverse();
+      if (recent.length < 2) {
+        el.historyTrendChart.innerHTML = '<span>2회 이상 기록이 쌓이면 성적 추이 그래프가 표시됩니다.</span>';
+        return;
+      }
+      const w = 480, h = 84, pad = 12;
+      const stepX = (w - pad * 2) / (recent.length - 1);
+      const pts = recent.map((s, i) => {
+        const x = pad + i * stepX;
+        const y = h - pad - ((Math.max(0, Math.min(100, s.avgScore)) / 100) * (h - pad * 2));
+        return { x, y, score: s.avgScore };
+      });
+      const poly = pts.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+      const circles = pts.map(p => `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3.5" fill="#10b981"><title>${p.score}점</title></circle>`).join('');
+      const labels = pts.map(p => `<text x="${p.x.toFixed(1)}" y="${(p.y - 6).toFixed(1)}" text-anchor="middle" fill="#a1a1aa" font-size="9">${p.score}</text>`).join('');
+      el.historyTrendChart.innerHTML = `
+        <svg viewBox="0 0 ${w} ${h}" class="w-full h-full overflow-visible">
+          <polyline fill="none" stroke="#10b981" stroke-width="2" points="${poly}" />
+          ${circles}
+          ${labels}
+        </svg>`;
+    }
+
+    function renderHistoryModal() {
+      const sessions = loadPastSessions();
+      renderHistoryTrendChart(sessions);
+      const keywordCounts = {};
+      sessions.forEach(s => (s.missing || []).forEach(k => {
+        keywordCounts[k] = (keywordCounts[k] || 0) + 1;
+      }));
+      const topKeywords = Object.entries(keywordCounts).sort((a, b) => b[1] - a[1]).slice(0, 15);
+      el.practiceWeakBtn.classList.toggle('hidden', topKeywords.length === 0);
+
+      el.weakKeywordsSummary.innerHTML = topKeywords.length
+        ? topKeywords.map(([kw, cnt]) => `<span class="px-2.5 py-1 rounded-md bg-rose-950/60 text-rose-200 border border-rose-800/60">${escapeHtml(kw)} <span class="text-rose-400 font-semibold">×${cnt}</span></span>`).join('')
+        : '<span class="text-zinc-500">아직 누적된 약점 키워드가 없습니다.</span>';
+
+      el.pastSessionsList.innerHTML = sessions.length
+        ? sessions.map(s => `
+          <div class="bg-[#0b0d11] border border-zinc-800 rounded-lg p-3.5 space-y-1.5 text-xs">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="font-semibold text-zinc-100">${escapeHtml(s.date)} · 평균 <span class="text-zinc-200">${s.avgScore}점</span> (${s.total}문항, 평균 ${s.avgTime}초)</span>
+              <span class="text-zinc-500 truncate max-w-[220px]">${escapeHtml(s.context)}</span>
+            </div>
+            <div class="text-zinc-400">누락 키워드: ${s.missing?.length ? s.missing.map(k => escapeHtml(k)).join(', ') : '없음'}</div>
+          </div>
+        `).join('')
+        : '<div class="text-xs text-zinc-500 text-center py-6">저장된 기록이 없습니다. 연습을 완료하면 자동으로 기록됩니다.</div>';
+    }
+
+    el.openHistoryBtn.addEventListener('click', () => {
+      renderHistoryModal();
+      el.historyModal.classList.remove('hidden');
+    });
+    el.closeHistoryBtn.addEventListener('click', () => el.historyModal.classList.add('hidden'));
+    el.clearHistoryBtn.addEventListener('click', () => {
+      if (confirm('저장된 모든 면접 기록과 오답노트를 삭제할까요?')) {
+        localStorage.removeItem(HISTORY_STORAGE_KEY);
+        renderHistoryModal();
+      }
+    });
+    el.practiceWeakBtn.addEventListener('click', () => {
+      const sessions = loadPastSessions();
+      const counts = {};
+      sessions.forEach(s => (s.missing || []).forEach(k => { counts[k] = (counts[k] || 0) + 1; }));
+      const top = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([k]) => k);
+      if (!top.length) return;
+      state.extractedTopics = top;
+      state.selectedTopics = [...top];
+      state.tempRetryTopics = false;
+      state._savedTopicsBeforeRetry = null;
+      renderTopicsUI();
+      if (el.referenceMaterial.value.trim().length < 30) {
+        el.referenceMaterial.value = `약점 키워드 집중 복습 주제:\n${top.map(k => `- ${k}`).join('\n')}\n위 개념들의 정의, 동작 원리, 장단점, 실전 적용 사례를 중심으로 구술 면접을 진행하세요.`;
+        updateCharCount();
+      }
+      el.historyModal.classList.add('hidden');
+      el.reportView.classList.add('hidden');
+      el.interviewView.classList.add('hidden');
+      el.setupView.classList.remove('hidden');
+      el.startInterviewBtn.click();
+    });
+
+    // Backup Export / Import (JSON)
+    el.exportDataBtn.addEventListener('click', () => {
+      const payload = {
+        version: 1,
+        exportedAt: new Date().toISOString(),
+        userContext: localStorage.getItem('user_interview_context') || '',
+        presets: loadStudyPresets(),
+        history: loadPastSessions()
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const dateTag = new Date().toISOString().slice(0, 10);
+      a.href = url;
+      a.download = `oralprep-backup-${dateTag}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    });
+
+    el.importDataBtn.addEventListener('click', () => el.importDataInput.click());
+    el.importDataInput.addEventListener('change', async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        const parsed = JSON.parse(await file.text());
+        if (Array.isArray(parsed.presets)) {
+          localStorage.setItem(PRESETS_STORAGE_KEY, JSON.stringify(parsed.presets.slice(0, 12)));
+          renderStudyPresets();
+        }
+        if (Array.isArray(parsed.history)) {
+          localStorage.setItem(HISTORY_STORAGE_KEY, JSON.stringify(parsed.history.slice(0, 20)));
+          renderHistoryModal();
+        }
+        if (typeof parsed.userContext === 'string') {
+          localStorage.setItem('user_interview_context', parsed.userContext);
+          el.userContextInput.value = parsed.userContext;
+          state.userContext = parsed.userContext.trim().slice(0, 1500);
+        }
+        alert('백업 데이터를 불러왔습니다.');
+      } catch (err) {
+        alert('올바른 백업 JSON 파일이 아닙니다: ' + err.message);
+      } finally {
+        e.target.value = '';
+      }
+    });
+
+    // End Interview & Render Report
+    function showReport() {
+      stopTimer();
+      stopMic();
+      stopSpeech();
+      if (state.history.length === 0) {
+        if (confirm('아직 채점된 답변이 없습니다. 초기 화면으로 돌아갈까요?')) {
+          resetTimerUI();
+          el.interviewView.classList.add('hidden');
+          el.setupView.classList.remove('hidden');
+        } else {
+          startTimer();
+        }
+        return;
+      }
+
+      el.interviewView.classList.add('hidden');
+      el.reportView.classList.remove('hidden');
+
+      const total = state.history.length;
+      const avgScore = Math.round(state.history.reduce((acc, h) => acc + h.score, 0) / total);
+      const avgTime = (state.history.reduce((acc, h) => acc + h.seconds, 0) / total).toFixed(1);
+
+      el.reportAvgScore.textContent = `${avgScore}점`;
+      el.reportTotalQuestions.textContent = `${total}문항`;
+      el.reportAvgTime.textContent = `${avgTime}초`;
+
+      const missingSet = new Set();
+      state.history.forEach(h => h.missing.forEach(k => missingSet.add(k)));
+      const missingArr = Array.from(missingSet);
+
+      saveSessionToHistory(avgScore, total, avgTime, missingArr);
+
+      const wrongItems = state.history.filter(h => h.score < 80);
+      el.retryWrongOnlyBtn.classList.toggle('hidden', wrongItems.length === 0);
+
+      el.reportMissingKeywords.innerHTML = missingArr.length
+        ? missingArr.map(k => `<span class="px-2.5 py-1 rounded-md bg-rose-950/60 text-rose-200 border border-rose-800/60 font-medium">${escapeHtml(k)}</span>`).join('')
+        : '<span class="text-zinc-500">누락된 핵심 키워드가 없습니다.</span>';
+
+      el.reportHistoryList.innerHTML = state.history.map(h => `
+        <div class="bg-[#0b0d11] border border-zinc-800 rounded-lg p-4 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-semibold text-zinc-200 tabular-nums">Q${h.qNum} · ${h.score}점 (${h.seconds}초)</span>
+            <span class="text-xs text-zinc-500">종료 압박 Lv.${h.pressureAfter}</span>
+          </div>
+          <p class="text-sm font-semibold text-zinc-100">${escapeHtml(h.question)}</p>
+          <p class="text-xs text-zinc-300 bg-[#12151b] p-2.5 rounded-md border border-zinc-800"><strong class="text-zinc-400">내 답변:</strong> ${escapeHtml(h.answer)}</p>
+          <p class="text-xs text-amber-300/90"><strong class="text-amber-400">평가:</strong> ${escapeHtml(h.critique)}</p>
+          ${h.modelAnswer ? `<p class="text-xs text-sky-300/90 bg-sky-950/20 p-2.5 rounded-md border border-sky-900/50"><strong class="text-sky-400">모범 답안:</strong> ${escapeHtml(h.modelAnswer)}</p>` : ''}
+        </div>
+      `).join('');
+    }
+
+    el.endInterviewBtn.addEventListener('click', showReport);
+    el.finishTargetBtn.addEventListener('click', showReport);
+    el.continueExtraBtn.addEventListener('click', () => {
+      state.targetQuestions = 0; // Switch to unlimited
+      state.questionCount += 1;
+      const choices = state.pendingNextChoices || [];
+      state.pendingNextQuestion = '';
+      state.pendingNextChoices = [];
+
+      el.targetCompleteBox.classList.add('hidden');
+      el.proceedNextBtn.classList.add('hidden');
+      el.examinerCard.classList.remove('hidden');
+      el.answerInputCard.classList.remove('hidden');
+      resetQuestionAssistUI();
+      updateQuestionCounterUI();
+      el.examinerRoleBadge.textContent = state.interviewMode === 'panel' ? getCurrentPanelRole() : '질문';
+      el.questionBox.textContent = state.currentQuestion;
+      renderQuickChoices(choices);
+      el.examinerStatusText.textContent = '추가 연습이 이어집니다. 답변하세요.';
+      el.userAnswerInput.value = '';
+      el.codeAnswerInput.value = '';
+      el.submitAnswerBtn.textContent = '답변 제출';
+      beginQuestionPhase();
+    });
+
+    el.toggleCodeInputBtn.addEventListener('click', () => {
+      const hidden = el.codeInputBox.classList.toggle('hidden');
+      if (!hidden) el.codeAnswerInput.focus();
+    });
+
+    el.printReportBtn.addEventListener('click', () => window.print());
+
+    el.retryWrongOnlyBtn.addEventListener('click', () => {
+      const wrong = state.history.filter(h => h.score < 80);
+      if (!wrong.length) return;
+      if (!state.tempRetryTopics) {
+        state._savedTopicsBeforeRetry = {
+          extracted: [...state.extractedTopics],
+          selected: [...state.selectedTopics]
+        };
+      }
+      const focusTopics = wrong.map(w => w.question).slice(0, 5);
+      state.extractedTopics = focusTopics;
+      state.selectedTopics = [...focusTopics];
+      state.tempRetryTopics = true;
+      renderTopicsUI();
+      el.reportView.classList.add('hidden');
+      el.setupView.classList.remove('hidden');
+      el.startInterviewBtn.click();
+    });
+
+    // Copy Markdown Report
+    el.copyMarkdownBtn.addEventListener('click', async () => {
+      const total = state.history.length;
+      const avgScore = Math.round(state.history.reduce((acc, h) => acc + h.score, 0) / total);
+      const avgTime = (state.history.reduce((acc, h) => acc + h.seconds, 0) / total).toFixed(1);
+      const missingSet = new Set();
+      state.history.forEach(h => h.missing.forEach(k => missingSet.add(k)));
+
+      let md = `# 구술시험 & 압박 기술면접 결과 리포트\n\n`;
+      if (state.userContext) {
+        md += `- **응시자/상황:** ${state.userContext}\n`;
+      }
+      md += `- **평균 점수:** ${avgScore}점\n`;
+      md += `- **총 문항 수:** ${total}문항\n`;
+      md += `- **평균 소요 시간:** ${avgTime}초\n`;
+      md += `- **놓친 핵심 키워드:** ${Array.from(missingSet).join(', ') || '없음'}\n\n---\n\n`;
+
+      state.history.forEach(h => {
+        md += `### Q${h.qNum}. ${h.question}\n`;
+        md += `- **점수 / 시간:** ${h.score}점 / ${h.seconds}초 (압박 Lv.${h.pressureAfter})\n`;
+        md += `- **내 답변:** ${h.answer}\n`;
+        md += `- **포함 키워드:** ${h.matched.join(', ') || '없음'}\n`;
+        md += `- **누락 키워드:** ${h.missing.join(', ') || '없음'}\n`;
+        md += `- **직설 피드백:** ${h.critique}\n`;
+        if (h.modelAnswer) {
+          md += `- **모범 답안 예시:** ${h.modelAnswer}\n`;
+        }
+        md += `\n`;
+      });
+
+      await navigator.clipboard.writeText(md);
+      const orig = el.copyMarkdownBtn.textContent;
+      el.copyMarkdownBtn.textContent = '복사됨';
+      setTimeout(() => (el.copyMarkdownBtn.textContent = orig), 2000);
+    });
+
+    // Restart
+    el.restartBtn.addEventListener('click', () => {
+      stopTimer();
+      resetTimerUI();
+      if (state.tempRetryTopics) {
+        const backup = state._savedTopicsBeforeRetry || { extracted: [], selected: [] };
+        state.extractedTopics = backup.extracted;
+        state.selectedTopics = backup.selected;
+        state.tempRetryTopics = false;
+        state._savedTopicsBeforeRetry = null;
+        renderTopicsUI();
+      }
+      el.reportView.classList.add('hidden');
+      el.setupView.classList.remove('hidden');
+    });
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    // Voice & Alert Option Persistence
+    el.enableTtsCheckbox.checked = state.enableTTS;
+    el.enableSttCheckbox.checked = state.enableSTT;
+    el.enableBeepCheckbox.checked = state.enableBeep;
+    el.enableTtsCheckbox.addEventListener('change', () => {
+      state.enableTTS = el.enableTtsCheckbox.checked;
+      localStorage.setItem('enable_tts', String(state.enableTTS));
+    });
+    el.enableSttCheckbox.addEventListener('change', () => {
+      state.enableSTT = el.enableSttCheckbox.checked;
+      localStorage.setItem('enable_stt', String(state.enableSTT));
+    });
+    el.enableBeepCheckbox.addEventListener('change', () => {
+      state.enableBeep = el.enableBeepCheckbox.checked;
+      localStorage.setItem('enable_beep', String(state.enableBeep));
+    });
+
+    // Close open modals with Escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      el.settingsModal.classList.add('hidden');
+      el.historyModal.classList.add('hidden');
+      el.studyGuideModal.classList.add('hidden');
+    });
+
+    // User Context Input & Presets
+    el.userContextInput.value = state.userContext;
+    el.userContextInput.addEventListener('input', () => {
+      state.userContext = el.userContextInput.value.trim().slice(0, 1500);
+      localStorage.setItem('user_interview_context', el.userContextInput.value);
+    });
+    el.clearContextBtn.addEventListener('click', () => {
+      el.userContextInput.value = '';
+      state.userContext = '';
+      localStorage.removeItem('user_interview_context');
+    });
+    document.querySelectorAll('.context-preset-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        el.userContextInput.value = btn.dataset.preset || '';
+        state.userContext = el.userContextInput.value.trim().slice(0, 1500);
+        localStorage.setItem('user_interview_context', el.userContextInput.value);
+      });
+    });
+
+    // Theme Toggle (Dark / Light)
+    function applyTheme(theme) {
+      state.theme = theme;
+      document.body.classList.toggle('light-mode', theme === 'light');
+      el.themeToggleBtn.textContent = theme === 'light' ? '다크' : '라이트';
+      localStorage.setItem('app_theme', theme);
+    }
+    el.themeToggleBtn.addEventListener('click', () => {
+      applyTheme(state.theme === 'light' ? 'dark' : 'light');
+    });
+
+    // Time limit subtitle & TTS rate persistence
+    el.timeLimitSelect.addEventListener('change', () => {
+      const sec = parseInt(el.timeLimitSelect.value, 10);
+      el.headerSubtitle.textContent = sec > 0
+        ? `자료 기반 질의응답 · ${sec}초 제한`
+        : '자료 기반 질의응답 · 공부 모드 (시간 무제한)';
+    });
+    el.ttsRateSelect.value = String(state.ttsRate);
+    el.ttsRateSelect.addEventListener('change', () => {
+      state.ttsRate = parseFloat(el.ttsRateSelect.value) || 1.0;
+      localStorage.setItem('tts_rate', String(state.ttsRate));
+    });
+
+    // Init
+    setAdvanceMode(state.advanceMode);
+    applyTheme(state.theme);
+    updateApiKeyUI();
+    renderStudyPresets();
+  </script>
+</body>
+</html>
